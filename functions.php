@@ -485,26 +485,31 @@ add_action('admin_init', function () {
  * Paylaşım önizlemesi (WhatsApp, Facebook, X): kendi görseli olmayan sayfalarda
  * otelin paylaşım görseli kullanılır. Oda ve yazı görselleri olduğu gibi kalır.
  */
-function diib_default_share_image($image) {
+function diib_share_images($network) {
+    $alt = __('Diib House Otel, Şanlıurfa: kemerli taş avlu', 'diib-house');
+    $wide = ['url' => diib_asset('og-diibhouse.jpg'), 'width' => 1200, 'height' => 630, 'alt' => $alt, 'type' => 'image/jpeg'];
+    $tall = ['url' => diib_asset('og-diibhouse-3x4.jpg'), 'width' => 900, 'height' => 1200, 'alt' => $alt, 'type' => 'image/jpeg'];
+    // WhatsApp ilk görseli büyük kutu olarak gösterir: önce dikey (3:4). X yatay görsel ister.
+    return 'twitter' === $network ? [$wide] : [$tall, $wide];
+}
+
+function diib_add_share_images($image, $network) {
     if (!is_object($image) || !method_exists($image, 'add_image') || (method_exists($image, 'has_images') && $image->has_images())) {
         return;
     }
-    $image->add_image([
-        'url' => diib_asset('og-diibhouse.jpg'),
-        'width' => 1200,
-        'height' => 630,
-        'alt' => __('Diib House Otel, Şanlıurfa: kemerli taş avlu', 'diib-house'),
-        'type' => 'image/jpeg',
-    ]);
+    foreach (diib_share_images($network) as $item) {
+        $image->add_image($item);
+    }
 }
-add_action('rank_math/opengraph/facebook/add_additional_images', 'diib_default_share_image');
-add_action('rank_math/opengraph/twitter/add_additional_images', 'diib_default_share_image');
+add_action('rank_math/opengraph/facebook/add_additional_images', function ($image) { diib_add_share_images($image, 'facebook'); });
+add_action('rank_math/opengraph/twitter/add_additional_images', function ($image) { diib_add_share_images($image, 'twitter'); });
 
 /** Rank Math yoksa temel paylaşım etiketleri. */
 add_action('wp_head', function () {
     if (defined('RANK_MATH_VERSION')) {
         return;
     }
-    printf('<meta property="og:image" content="%s">' . "\n", esc_url(diib_asset('og-diibhouse.jpg')));
-    echo '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' . "\n";
+    foreach (diib_share_images('facebook') as $item) {
+        printf('<meta property="og:image" content="%s"><meta property="og:image:width" content="%d"><meta property="og:image:height" content="%d">' . "\n", esc_url($item['url']), $item['width'], $item['height']);
+    }
 }, 5);
