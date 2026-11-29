@@ -158,6 +158,13 @@ function diib_trim_assets() {
     };
     foreach ((array) $scripts->queue as $handle) {
         if (!in_array($handle, ['jquery', 'jquery-core', 'jquery-migrate'], true) && $needs($handle)) {
+            // Hâlâ gerekiyorsa (ör. Chaty) jQuery sayfanın çizilmesini bekletmesin: sona ve ertelenmiş.
+            foreach (['jquery', 'jquery-core', 'jquery-migrate'] as $jq) {
+                if (empty($scripts->registered[$jq]->extra['before']) && empty($scripts->registered[$jq]->extra['after'])) {
+                    $scripts->add_data($jq, 'group', 1);
+                    $scripts->add_data($jq, 'strategy', 'defer');
+                }
+            }
             return;
         }
     }
