@@ -118,6 +118,7 @@ add_action('template_redirect', function () {
         'visyon-misyon' => diib_house_url() ?: home_url('/'),
         'sikca-sorulan-sorular' => diib_house_url() ?: home_url('/'),
         'ana-sayfa-1' => home_url('/'),
+        'haberler' => diib_guide_url() ?: home_url('/'),
     ];
     if (isset($old[$path])) {
         wp_safe_redirect($old[$path], 301);

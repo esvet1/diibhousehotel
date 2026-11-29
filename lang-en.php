@@ -180,3 +180,24 @@ function diib_source_room_id($id) {
     }
     return (int) $id;
 }
+
+/** Rank Math + Polylang: İngilizce ana sayfanın kanonik adresi "diibhouse.comen/" gibi bozuk çıkmasın. */
+add_filter('rank_math/frontend/canonical', function ($canonical) {
+    if (is_front_page() && function_exists('pll_home_url')) {
+        return pll_home_url();
+    }
+    return $canonical;
+}, 99);
+
+/** İngilizce sayfalarda site adı ve oda listesinin arama başlığı/açıklaması. */
+add_filter('option_blogname', function ($name) {
+    return !is_admin() && diib_is_english() ? 'Diib House Hotel' : $name;
+});
+add_filter('rank_math/frontend/title', function ($title) {
+    return diib_is_english() && is_post_type_archive('diib_room') ? 'Rooms in Şanlıurfa | Diib House Hotel' : $title;
+}, 99);
+add_filter('rank_math/frontend/description', function ($description) {
+    return diib_is_english() && is_post_type_archive('diib_room')
+        ? 'Double, triple, family and hammam rooms in a 175-year-old stone mansion near Balıklıgöl, with photos, capacity and starting prices.'
+        : $description;
+}, 99);
