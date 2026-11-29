@@ -260,3 +260,8 @@ main { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* Sayfa içindeki WordPress düğmeleri tema düğmesine benzesin */
+.wp-block-buttons { margin-block: 1.25rem 2rem; }
+.wp-block-button__link { display: inline-flex; align-items: center; min-height: 3rem; padding: .75rem 1.3rem; border-radius: var(--radius); background: var(--sign); color: var(--sign-ink); font: 600 1.1rem/1 var(--display); letter-spacing: .03em; text-decoration: none; }
+.wp-block-button__link:hover { background: #4a2716; color: var(--sign-ink); }
