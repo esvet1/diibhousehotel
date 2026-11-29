@@ -23,7 +23,7 @@
             <h2><?php esc_html_e('Balıklıgöl’e beş dakika', 'diib-house'); ?></h2>
             <p><?php echo esc_html(diib_hero_text()); ?></p>
             <p><?php esc_html_e('Güne taş avluda başlayın. Balıklıgöl’e, tarihi çarşılara ve Şanlıurfa’nın lezzet duraklarına yürüyerek ulaşın.', 'diib-house'); ?></p>
-            <a class="text-link" href="<?php echo esc_url(diib_page_url('konak')); ?>"><?php esc_html_e('Konağı tanıyın', 'diib-house'); ?></a>
+            <?php if (diib_house_url()) : ?><a class="text-link" href="<?php echo esc_url(diib_house_url()); ?>"><?php esc_html_e('Konağı tanıyın', 'diib-house'); ?></a><?php endif; ?>
         </div>
     </div>
 </section>

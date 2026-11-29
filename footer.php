@@ -31,7 +31,7 @@ $diib_guide = diib_guide_url();
         <a href="<?php echo esc_url($diib_guide); ?>" <?php if (is_home() || is_singular('post')) echo 'aria-current="page"'; ?>><?php echo $diib_icon('explore'); esc_html_e('Keşfet', 'diib-house'); ?></a>
     <?php endif; ?>
     <?php diib_booking_link($diib_icon('book') . esc_html__('Rezervasyon', 'diib-house'), 'mobile-book'); ?>
-    <a href="<?php echo esc_url(diib_page_url('iletisim')); ?>" <?php if (is_page('iletisim')) echo 'aria-current="page"'; ?>><?php echo $diib_icon('contact'); esc_html_e('İletişim', 'diib-house'); ?></a>
+    <a href="<?php echo esc_url(diib_contact_url()); ?>" <?php if (is_page('iletisim')) echo 'aria-current="page"'; ?>><?php echo $diib_icon('contact'); esc_html_e('İletişim', 'diib-house'); ?></a>
 </nav>
 <?php get_template_part('booking-dialog'); ?>
 <?php wp_footer(); ?>

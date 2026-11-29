@@ -17,11 +17,11 @@
                 <?php wp_nav_menu(['theme_location' => 'primary', 'container' => false, 'depth' => 1]); ?>
             <?php else : ?>
                 <a href="<?php echo esc_url(diib_rooms_url()); ?>"><?php esc_html_e('Odalar', 'diib-house'); ?></a>
-                <a href="<?php echo esc_url(diib_page_url('konak')); ?>"><?php esc_html_e('Konak', 'diib-house'); ?></a>
+                <?php if (diib_house_url()) : ?><a href="<?php echo esc_url(diib_house_url()); ?>"><?php esc_html_e('Konak', 'diib-house'); ?></a><?php endif; ?>
                 <?php if (diib_guide_url()) : ?>
                     <a href="<?php echo esc_url(diib_guide_url()); ?>"><?php esc_html_e('Şanlıurfa rehberi', 'diib-house'); ?></a>
                 <?php endif; ?>
-                <a href="<?php echo esc_url(diib_page_url('iletisim')); ?>"><?php esc_html_e('İletişim', 'diib-house'); ?></a>
+                <a href="<?php echo esc_url(diib_contact_url()); ?>"><?php esc_html_e('İletişim', 'diib-house'); ?></a>
             <?php endif; ?>
         </nav>
         <?php diib_booking_link(esc_html__('Rezervasyon talebi', 'diib-house'), 'button desktop-book'); ?>

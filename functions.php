@@ -50,6 +50,7 @@ function diib_register_rooms() {
 add_action('init', 'diib_register_rooms');
 
 require get_theme_file_path('room-details.php');
+require get_theme_file_path('room-import.php');
 
 add_action('pre_get_posts', function ($query) {
     if (!is_admin() && $query->is_main_query() && $query->is_post_type_archive('diib_room')) {
@@ -158,13 +159,27 @@ function diib_rooms_url() {
     return get_post_type_archive_link('diib_room');
 }
 
-function diib_page_url($slug) {
-    $page = get_page_by_path($slug);
-    $page_id = $page ? apply_filters('wpml_object_id', $page->ID, 'page', true) : 0;
-    if ($page_id && function_exists('pll_get_post')) {
-        $page_id = pll_get_post($page_id) ?: $page_id;
+/** Sayfa adresi. Birden fazla ad verilebilir: ilk bulunan sayfa kullanılır, hiçbiri yoksa boş döner. */
+function diib_page_url(...$slugs) {
+    foreach ($slugs as $slug) {
+        $page = get_page_by_path($slug);
+        $page_id = $page ? apply_filters('wpml_object_id', $page->ID, 'page', true) : 0;
+        if ($page_id && function_exists('pll_get_post')) {
+            $page_id = pll_get_post($page_id) ?: $page_id;
+        }
+        if ($page_id && 'publish' === get_post_status($page_id)) {
+            return get_permalink($page_id);
+        }
     }
-    return $page_id ? get_permalink($page_id) : home_url('/' . $slug . '/');
+    return '';
+}
+
+function diib_house_url() {
+    return diib_page_url('konak', 'hakkimizda');
+}
+
+function diib_contact_url() {
+    return diib_page_url('iletisim') ?: diib_booking();
 }
 
 add_action('customize_register', function ($customizer) {
@@ -207,11 +222,8 @@ function diib_hero_title() {
 }
 
 function diib_hero_text() {
-    $text = get_theme_mod('diib_hero_text');
-    if (!$text && is_page()) {
-        $text = wp_strip_all_tags(strip_shortcodes(get_post_field('post_content', get_queried_object_id())));
-    }
-    return $text ?: __('Balıklıgöl’e yürüme mesafesinde, tarihi bir taş konakta butik otel.', 'diib-house');
+    // Sayfa içeriği kullanılmaz: canlıda ana sayfa Elementor ile kurulu ve metni karmaşık.
+    return get_theme_mod('diib_hero_text') ?: __('Balıklıgöl’e yürüme mesafesinde, tarihi bir taş konakta butik otel.', 'diib-house');
 }
 
 function diib_image($id, $size = 'large', $attr = []) {
