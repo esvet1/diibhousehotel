@@ -93,6 +93,13 @@ function diib_asset($name) {
     return get_theme_file_uri('assets/' . $name);
 }
 
+add_action('wp_head', function () {
+    // Başlık yazı tipini önceden yükle: ilk ekrandaki başlık ve oda levhaları kaymasın.
+    foreach (['barlow-condensed-latin-700-normal.woff2', 'barlow-latin-400-normal.woff2'] as $font) {
+        printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url(diib_asset('fonts/' . $font)));
+    }
+}, 2);
+
 add_action('wp_enqueue_scripts', function () {
     $version = wp_get_theme()->get('Version');
     wp_enqueue_style('diib-site', diib_asset('site.css'), [], $version);

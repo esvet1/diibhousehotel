@@ -15,7 +15,7 @@ $diib_filter = ($args['filter'] ?? true) && $diib_rooms->post_count > 2;
     <?php if ($diib_filter) : ?>
         <div class="guest-filter" role="group" aria-label="<?php esc_attr_e('Kaç kişisiniz?', 'diib-house'); ?>">
             <button type="button" data-guests="0" aria-pressed="true"><?php esc_html_e('Tüm odalar', 'diib-house'); ?></button>
-            <?php foreach ([2 => '2 kişi', 3 => '3 kişi', 4 => '4 kişi', 5 => '5–6 kişi'] as $diib_n => $diib_label) : ?>
+            <?php foreach ([2 => '2 kişi', 3 => '3 kişi', 4 => '4 kişi', 5 => '5-6 kişi'] as $diib_n => $diib_label) : ?>
                 <button type="button" data-guests="<?php echo (int) $diib_n; ?>" aria-pressed="false"><?php echo esc_html($diib_label); ?></button>
             <?php endforeach; ?>
         </div>
