@@ -7,6 +7,9 @@ defined('ABSPATH') || exit;
  * Bağlantılar {{tür:ad}} biçiminde yazılır ve aktarımdan sonra gerçek adreslerle değiştirilir.
  */
 
+/** Katalog değişince artırılır; aktarım yeniden çalışır ve yalnızca eksik çevirileri ekler. */
+const DIIB_EN_CATALOG_VERSION = 2;
+
 function diib_en_blocks(array $parts) {
     $out = [];
     foreach ($parts as $part) {
@@ -168,6 +171,63 @@ function diib_en_catalog() {
                 ['h2', 'Where to have breakfast'],
                 ['p', 'The old town, especially around Balıklıgöl and the bazaar, has affordable breakfast places and liver grills. Having breakfast somewhere different each morning is one of the nicest ways to get to know Urfa. For planning your days, see our <a href="{{post:sanliurfa-2-day-itinerary}}">two-day itinerary</a>.'],
             ])],
+        ['type' => 'post', 'source' => 'gobeklitepe-zamanin-unuttugu-tapinak', 'slug' => 'gobeklitepe-the-temple-time-forgot', 'title' => 'Göbeklitepe: The Temple Time Forgot',
+            'excerpt' => 'Göbeklitepe, just outside Şanlıurfa, is around 12,000 years old. What you see there and how to plan your visit.',
+            'seo_title' => 'Göbeklitepe: Visiting the World’s Oldest Temple | Diib House Hotel',
+            'seo_desc' => 'Göbeklitepe near Şanlıurfa is around 12,000 years old. What to see, when to go and how to plan a visit from the old town.',
+            'content' => diib_en_blocks([
+                ['p', 'Just outside Şanlıurfa stand the stones of what is often called the world’s oldest temple. Much of what we thought we knew about early human history is being rewritten here.'],
+                ['p', 'The first time you walk in, you realise Göbeklitepe is more than a pile of stones. Around 12,000 years of silence speak here. Looking at the stone pillars, you feel as if you have stepped out of today and into another age.'],
+                ['h2', 'What you will see'],
+                ['p', 'The modern visitor centre at the entrance, with its films and archaeological finds, gives you the background. The real impact comes at the end of the walkway, when you stand in the shadow of the huge T-shaped pillars: human figures, arms carved along the sides, hands resting on the belly, and animal reliefs. We still do not fully know how the people who built them managed it.'],
+                ['h2', 'Tips for your visit'],
+                ['ul', ['Go early in the morning: it is cooler and quieter.', 'Spend some time in the visitor centre before walking around the excavation.', 'For opening hours, entrance fees and Museum Pass (Müzekart) validity, see muze.gov.tr.', 'The summer sun is strong: bring a hat and water.']],
+                ['h2', 'Getting there from Diib House'],
+                ['p', "The drive from Diib House takes about 25–30 minutes. Here is $gob by car, taxi, tour or bus. Diib House is a 175-year-old stone mansion about a five-minute walk from Balıklıgöl; <a href=\"{{rooms}}\">see our rooms</a>."],
+            ])],
+        ['type' => 'post', 'source' => 'balikligol-suyun-icindeki-sir', 'slug' => 'balikligol-the-sacred-fish-lake', 'title' => 'Balıklıgöl: The Secret in the Water',
+            'excerpt' => 'The sacred fish lake at the heart of Şanlıurfa, its legend and the best time to visit.',
+            'seo_title' => 'Balıklıgöl: Şanlıurfa’s Sacred Fish Lake | Diib House Hotel',
+            'seo_desc' => 'Balıklıgöl, the sacred fish lake at the heart of Şanlıurfa: the legend of Abraham, the best time to visit, and a hotel a short walk away.',
+            'content' => diib_en_blocks([
+                ['p', 'Picture a lake whose fish are sacred, whose legends are full of wonder and whose air is calm. This is where the heart of Şanlıurfa beats.'],
+                ['p', 'Balıklıgöl sits right in the middle of the city, tucked between stone walls like a hidden garden. Sitting by the water and watching the fish drift slowly past, you feel time slowing down.'],
+                ['h2', 'The legend'],
+                ['p', 'Tradition holds that this is where the Prophet Abraham was thrown into the fire. According to the story, the fire turned into water and the burning logs into fish. That is why the fish here are considered sacred and are never eaten. People simply watch them, in peace.'],
+                ['h2', 'When to go'],
+                ['p', 'Come at sunrise or in the evening around the call to prayer. When the lights come on, the stones take on a different kind of beauty. While you are here, see the Halil-ür Rahman Mosque and Ayn Zeliha Lake next door.'],
+                ['h2', 'Staying nearby'],
+                ['p', "Balıklıgöl is a 5–7 minute walk from Diib House, a 175-year-old stone mansion in the protected old town. <a href=\"{{rooms}}\">See our rooms</a>, or plan your days with our $guide."],
+            ])],
+        ['type' => 'post', 'source' => 'karahantepe-gobeklitepenin-sessiz-kardesi', 'slug' => 'karahantepe-gobeklitepes-quiet-sibling', 'title' => 'Karahantepe: Göbeklitepe’s Quiet Sibling',
+            'excerpt' => 'As old as Göbeklitepe but far less visited: what Karahantepe is like and how to plan the trip from Şanlıurfa.',
+            'seo_title' => 'Karahantepe: Göbeklitepe’s Quiet Sibling | Diib House Hotel',
+            'seo_desc' => 'Karahantepe is as old as Göbeklitepe but far quieter. What you will see, how long the drive from Şanlıurfa takes and tips for your visit.',
+            'content' => diib_en_blocks([
+                ['p', 'Everyone talks about Göbeklitepe; Karahantepe is something you feel. Few people know it yet, but what you see here stays with you.'],
+                ['p', 'On the road, among stone and earth, you feel as if you are lost in the desert. Then, suddenly, Karahantepe appears in front of you.'],
+                ['h2', 'What makes it different'],
+                ['p', 'It is as old as Göbeklitepe, but far rawer. Carved figures, reliefs and a large human head: everything has been left as it is, plain and bare. Walking around, it feels less like an excavation site and more like a dream in which you touch history directly. The only thing breaking the silence is the sound of your own footsteps.'],
+                ['h2', 'Planning your visit'],
+                ['ul', ['The drive from the city centre takes about 50–55 minutes.', 'There are still few signs on site, so going with a local guide or an organised tour makes the visit easier.', 'Karahantepe and Harran are in different directions; on a short trip you may need to choose one.', 'For opening hours and entrance details, see muze.gov.tr.']],
+                ['h2', 'Where to stay'],
+                ['p', "Most visitors base themselves in the city. Diib House is a 175-year-old stone mansion about a five-minute walk from Balıklıgöl; <a href=\"{{rooms}}\">see our rooms</a>. For more ideas, see our <a href=\"{{post:sanliurfa-2-day-itinerary}}\">two-day itinerary</a>."],
+            ])],
+        ['type' => 'post', 'source' => 'harran-kumun-altindaki-bilgelik', 'slug' => 'harran-wisdom-beneath-the-sand', 'title' => 'Harran: Wisdom Beneath the Sand',
+            'excerpt' => 'Harran’s beehive houses, its long tradition of learning and how to plan a half-day trip from Şanlıurfa.',
+            'seo_title' => 'Harran Beehive Houses: A Day Trip from Şanlıurfa | Diib House Hotel',
+            'seo_desc' => 'Harran’s cone-roofed beehive houses and ancient centre of learning, about 45 minutes from Şanlıurfa. What to see and when to go.',
+            'content' => diib_en_blocks([
+                ['p', 'With its cone-roofed houses, Harran looks like a film set. In fact it is a cradle of civilisation that was home to one of the earliest centres of learning in history.'],
+                ['h2', 'The beehive houses'],
+                ['p', 'The first thing you notice in Harran is the cone-roofed houses. From outside they look like giant beehives. Step inside and it is cool, like an oasis in the Şanlıurfa heat.'],
+                ['h2', 'A place of learning'],
+                ['p', 'Every stone here has something to tell. Some of the earliest recorded astronomical observations were made on this land, so even looking up at the stars feels meaningful. Walking with a guide and touching the stones of the old university ruins is a moving experience.'],
+                ['h2', 'Planning your trip'],
+                ['ul', ['The drive from Diib House takes about 45 minutes.', 'Leave in the morning: you can see the beehive houses and be back in the city before sunset.', 'In summer, the midday heat is intense; bring a hat and water.']],
+                ['h2', 'Where to stay'],
+                ['p', "Diib House is a 175-year-old stone mansion about a five-minute walk from Balıklıgöl, a good base for day trips to Harran and Göbeklitepe. <a href=\"{{rooms}}\">See our rooms</a>, or browse our $guide."],
+            ])],
     ];
 }
 
@@ -200,7 +260,7 @@ function diib_en_resolve_links($content) {
 
 function diib_en_import() {
     if (!function_exists('pll_languages_list') || !in_array('en', (array) pll_languages_list(), true)
-        || get_option('diib_en_import_done') || get_transient('diib_en_import_lock')) {
+        || (int) get_option('diib_en_catalog_version') >= DIIB_EN_CATALOG_VERSION || get_transient('diib_en_import_lock')) {
         return;
     }
     set_transient('diib_en_import_lock', 1, 120);
@@ -294,6 +354,7 @@ function diib_en_import() {
     delete_transient('pll_languages_list');
     flush_rewrite_rules(false);
     update_option('diib_en_import_done', time(), false);
+    update_option('diib_en_catalog_version', DIIB_EN_CATALOG_VERSION, false);
     delete_transient('diib_en_import_lock');
 }
 add_action('admin_init', 'diib_en_import', 30);
