@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 
 /**
  * Oda kataloğu: hiç oda yoksa 5 oda tipini temadaki gerçek fotoğraflarıyla bir kez oluşturur.
- * Canlı sitede tema etkinleştikten sonra yöneticinin ilk panel ziyaretinde çalışır.
+ * Canlı sitede tema etkinleştikten sonra yöneticinin panel ziyaretlerinde, her seferinde bir oda olmak üzere çalışır.
  * Var olan odalara, sayfalara, yazılara ve ayarlara dokunmaz.
  */
 function diib_room_catalog() {
@@ -38,7 +38,8 @@ function diib_import_room_image($slug, $alt, $parent) {
     return $id;
 }
 
-function diib_import_rooms() {
+/** Eksik ilk odayı oluşturur; her çağrıda en fazla bir oda (zaman aşımına düşmemek için). Bitince true döner. */
+function diib_import_rooms($limit = 1) {
     require_once ABSPATH . 'wp-admin/includes/file.php';
     require_once ABSPATH . 'wp-admin/includes/media.php';
     require_once ABSPATH . 'wp-admin/includes/image.php';
@@ -47,6 +48,9 @@ function diib_import_rooms() {
         if (get_page_by_path($slug, OBJECT, 'diib_room')) {
             $order++;
             continue;
+        }
+        if ($limit-- <= 0) {
+            return false;
         }
         $id = wp_insert_post(wp_slash([
             'post_type' => 'diib_room',
@@ -91,18 +95,30 @@ function diib_import_rooms() {
 }
 
 add_action('admin_init', function () {
+    global $pagenow;
     if (get_option('diib_rooms_imported') || !current_user_can('manage_options') || wp_doing_ajax()) {
         return;
     }
-    if (get_posts(['post_type' => 'diib_room', 'post_status' => 'any', 'posts_per_page' => 1, 'fields' => 'ids'])) {
-        update_option('diib_rooms_imported', 'existing');
+    // Canlı Önizleme'de çalışma: yalnızca tema gerçekten etkinken içe aktar.
+    if ('customize.php' === $pagenow || is_customize_preview() || get_option('stylesheet') !== get_stylesheet()) {
         return;
+    }
+    if (!get_option('diib_rooms_import_started')) {
+        if (get_posts(['post_type' => 'diib_room', 'post_status' => 'any', 'posts_per_page' => 1, 'fields' => 'ids'])) {
+            update_option('diib_rooms_imported', 'existing');
+            return;
+        }
+        update_option('diib_rooms_import_started', gmdate('c'), false);
+    }
+    $lock = (int) get_option('diib_rooms_import_lock');
+    if ($lock && time() - $lock > 120) {
+        delete_option('diib_rooms_import_lock');
     }
     if (!add_option('diib_rooms_import_lock', time(), '', false)) {
         return;
     }
     try {
-        if (diib_import_rooms()) {
+        if (diib_import_rooms(1)) {
             update_option('diib_rooms_imported', gmdate('c'));
         }
     } finally {
