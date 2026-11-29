@@ -29,6 +29,16 @@ function diib_checkout() {
     return trim((string) get_theme_mod('diib_checkout', '11:00')) ?: '11:00';
 }
 
+/** "1.234 ₺ – 2.991 ₺" gibi fiyat aralığı (odaların başlangıç fiyatlarından). */
+function diib_price_range() {
+    $prices = array_filter(array_map('diib_room_from_price', get_posts(['post_type' => 'diib_room', 'posts_per_page' => -1, 'fields' => 'ids'])));
+    if (!$prices) {
+        return null;
+    }
+    $f = fn($p) => number_format($p, 0, ',', '.') . ' ₺';
+    return min($prices) === max($prices) ? $f(min($prices)) : $f(min($prices)) . ' – ' . $f(max($prices));
+}
+
 function diib_room_count() {
     $count = 0;
     foreach (get_posts(['post_type' => 'diib_room', 'posts_per_page' => -1, 'fields' => 'ids']) as $room) {
@@ -44,6 +54,7 @@ function diib_hotel_facts() {
         'hasMap' => diib_maps_url() ?: null,
         'sameAs' => array_values(array_filter([diib_maps_url(), diib_instagram()])),
         'image' => diib_asset('hero-konak.jpg'),
+        'priceRange' => diib_price_range(),
         'amenityFeature' => [
             ['@type' => 'LocationFeatureSpecification', 'name' => 'Kahvaltı', 'value' => false],
             ['@type' => 'LocationFeatureSpecification', 'name' => 'Havalimanı servisi', 'value' => false],
@@ -110,6 +121,11 @@ function diib_room_schema($id) {
         'description' => wp_strip_all_tags(get_the_excerpt($id)),
         'containedInPlace' => ['@id' => diib_hotel_id()],
     ];
+    $price = diib_room_from_price($id);
+    if ($price) {
+        $schema['offers'] = ['@type' => 'Offer', 'price' => $price, 'priceCurrency' => 'TRY', 'url' => get_permalink($id),
+            'priceSpecification' => ['@type' => 'UnitPriceSpecification', 'price' => $price, 'priceCurrency' => 'TRY', 'unitCode' => 'DAY', 'referenceQuantity' => ['@type' => 'QuantitativeValue', 'value' => 1, 'unitCode' => 'DAY']]];
+    }
     $capacity = diib_room_capacity_value($id);
     if ($capacity) {
         $schema['occupancy'] = ['@type' => 'QuantitativeValue', 'maxValue' => $capacity];

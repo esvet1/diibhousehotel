@@ -27,5 +27,5 @@ $diib_filter = ($args['filter'] ?? true) && $diib_rooms->post_count > 2;
     </ul>
     <?php if ('carousel' === $diib_layout) : ?><div class="rcard-dots" data-dots aria-hidden="true"></div><?php endif; ?>
     <p class="room-empty" hidden><?php esc_html_e('Bu kişi sayısına uygun oda listede yok. Birden fazla oda için bize yazın.', 'diib-house'); ?></p>
-    <p class="room-note"><?php esc_html_e('Fiyatlar oda başına gecelik fiyattır. Müsaitlik ve kesin fiyat resepsiyon tarafından teyit edilir.', 'diib-house'); ?></p>
+    <p class="room-note"><?php esc_html_e('Fiyatlar oda başına gecelik başlangıç fiyatıdır ve tarihe göre değişir. Müsaitlik ve kesin fiyat resepsiyon tarafından teyit edilir.', 'diib-house'); ?></p>
 </div>

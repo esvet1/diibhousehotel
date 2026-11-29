@@ -9,7 +9,7 @@ function diib_room_fields() {
     return [
         '_diib_inventory' => ['label' => __('Oda adedi', 'diib-house'), 'type' => 'number'],
         '_diib_capacity' => ['label' => __('Oda başına kişi kapasitesi', 'diib-house'), 'type' => 'number', 'help' => __('Bilinmiyorsa boş bırakın; sitede "kapasite için sorun" yazar.', 'diib-house')],
-        '_diib_price' => ['label' => __('Gecelik fiyat (TL)', 'diib-house'), 'type' => 'number', 'help' => __('Boş bırakırsanız sitede "Fiyat için sorun" yazar.', 'diib-house')],
+        '_diib_price' => ['label' => __('Yedek gecelik fiyat (TL)', 'diib-house'), 'type' => 'number', 'help' => __('Fiyat her gün 12:00\'de HMS\'den alınır. Bu alan yalnızca HMS fiyatı alınamazsa kullanılır.', 'diib-house')],
         '_diib_bed' => ['label' => __('Yatak düzeni', 'diib-house'), 'type' => 'text', 'help' => __('Örnek: 1 çift kişilik + 1 tek kişilik', 'diib-house')],
         '_diib_size' => ['label' => __('Büyüklük (m²)', 'diib-house'), 'type' => 'number'],
         '_diib_amenities' => ['label' => __('Oda donanımları', 'diib-house'), 'type' => 'textarea', 'help' => __('Her satıra bir donanım yazın.', 'diib-house')],
@@ -62,11 +62,13 @@ function diib_room_facts($id = 0) {
 }
 
 function diib_room_price_html($id = 0) {
-    $price = diib_room_price_value($id);
+    $price = diib_room_from_price($id);
     if (!$price) {
         return '<span class="price price-ask">' . esc_html__('Fiyat için sorun', 'diib-house') . '</span>';
     }
-    return '<span class="price"><strong>' . esc_html(diib_money($price)) . '</strong> <small>' . esc_html__('/ gece', 'diib-house') . '</small></span>';
+    // "Gecelik 1.234 ₺'den başlayan": HMS sayfasındaki ifadeyle aynı.
+    return '<span class="price"><small>' . esc_html__('Gecelik', 'diib-house') . '</small> <strong>'
+        . esc_html(number_format($price, 0, ',', '.') . ' ₺') . '</strong><small>' . esc_html__('’den başlayan', 'diib-house') . '</small></span>';
 }
 
 add_action('add_meta_boxes_diib_room', function () {
@@ -141,7 +143,7 @@ add_action('manage_diib_room_posts_custom_column', function ($column, $id) {
     if ('diib_capacity' === $column) {
         echo esc_html(diib_room_capacity_value($id) ?: '—');
     } elseif ('diib_price' === $column) {
-        $price = diib_room_price_value($id);
+        $price = diib_room_from_price($id);
         echo esc_html($price ? diib_money($price) : '—');
     }
 }, 10, 2);
