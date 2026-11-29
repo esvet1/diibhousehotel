@@ -53,10 +53,12 @@ main { overflow-x: clip; }
 .tabela { background: var(--sign); color: var(--sign-ink); border-radius: var(--radius); box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 5px var(--sign-ink); }
 
 /* Başlık çubuğu */
+.brand { display: inline-flex; align-items: center; gap: .55rem; padding: .35rem .75rem .35rem .5rem; text-decoration: none; background: var(--sign); color: var(--sign-ink); border-radius: var(--radius); box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 4px var(--sign-ink); }
+.brand-mark { width: auto; height: 1.85rem; }
+.brand-text { display: grid; font: 700 1.1rem/1 var(--display); letter-spacing: .12em; white-space: nowrap; }
+.brand-text span { margin-top: .2rem; font: 600 .5rem/1 var(--text); letter-spacing: .38em; }
 .masthead { background: var(--stone); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); }
 .masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
-.brand { display: inline-grid; place-items: center; padding: .45rem .7rem .4rem; text-decoration: none; font: 700 1.15rem/1 var(--display); letter-spacing: .12em; white-space: nowrap; background: var(--sign); color: var(--sign-ink); border-radius: var(--radius); box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 4px var(--sign-ink); }
-.brand span { display: block; margin-top: .2rem; font: 600 .5rem/1 var(--text); letter-spacing: .38em; }
 .menu-toggle { background: transparent; border: 1px solid var(--ink); border-radius: var(--radius); padding: .45rem .9rem; min-height: 2.75rem; font: 600 1rem var(--display); letter-spacing: .04em; cursor: pointer; }
 .site-menu { display: none; position: absolute; inset: 100% 0 auto; padding: .75rem 1rem 1rem; background: var(--stone); border-bottom: 1px solid var(--line); }
 .site-menu.is-open { display: grid; }
@@ -169,6 +171,9 @@ main { overflow-x: clip; }
 /* Alt bilgi ve alt menü */
 .footer { background: var(--ink); color: var(--stone); padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom)); }
 .footer-inner { display: grid; gap: 1.25rem; padding-block: 2.5rem; }
+.footer-brand img { width: 6rem; height: auto; margin-bottom: .6rem; }
+.footer-brand p { margin: 0; font: 700 1.4rem/1.1 var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--sign-ink); }
+.footer-brand span { display: block; margin-top: .35rem; font: 400 .95rem/1.4 var(--text); letter-spacing: 0; text-transform: none; color: #d9cfbf; }
 .footer address { font-style: normal; color: #d9cfbf; }
 .footer-links { display: grid; gap: .35rem; }
 .mobile-nav { position: fixed; z-index: 20; inset: auto 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--stone); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }

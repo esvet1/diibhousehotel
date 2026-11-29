@@ -14,7 +14,7 @@ $diib_guide = diib_guide_url();
 </main>
 <footer class="footer">
     <div class="shell footer-inner">
-        <div><a class="brand" href="<?php echo esc_url(home_url('/')); ?>">DIIB HOUSE<span>ŞANLIURFA</span></a></div>
+        <div class="footer-brand"><img src="<?php echo esc_url(diib_asset('logo-mark@2x.png')); ?>" alt="" width="160" height="98" loading="lazy" decoding="async"><p>Diib House<br><span>Urfa’nın kalbinde, tarihin içinde.</span></p></div>
         <address>Yusufpaşa, 926. Sk. No: 32<br>63200 Eyyübiye / Şanlıurfa</address>
         <div class="footer-links">
             <a href="tel:<?php echo esc_attr(preg_replace('/[^\d+]/', '', diib_phone())); ?>"><?php echo esc_html(diib_phone()); ?></a>

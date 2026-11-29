@@ -10,7 +10,7 @@
 <a class="skip-link" href="#main"><?php esc_html_e('İçeriğe geç', 'diib-house'); ?></a>
 <header class="masthead">
     <div class="shell masthead-inner">
-        <a class="brand" href="<?php echo esc_url(home_url('/')); ?>">DIIB HOUSE<span>ŞANLIURFA</span></a>
+        <?php diib_brand(); ?>
         <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" data-menu-toggle><?php esc_html_e('Menü', 'diib-house'); ?></button>
         <nav class="site-menu" id="site-menu" aria-label="<?php esc_attr_e('Ana menü', 'diib-house'); ?>">
             <?php if (has_nav_menu('diib-main')) : ?>

@@ -7,6 +7,7 @@ function diib_setup() {
     add_theme_support('post-thumbnails');
     add_theme_support('automatic-feed-links');
     add_theme_support('responsive-embeds');
+    add_theme_support('custom-logo', ['height' => 96, 'width' => 160, 'flex-height' => true, 'flex-width' => true]);
     add_theme_support('html5', ['caption', 'gallery', 'search-form', 'style', 'script']);
     // Eski temalardan otomatik taşınan menüler kullanılmasın diye yeni bir menü yeri.
     register_nav_menu('diib-main', __('Diib House ana menü', 'diib-house'));
@@ -292,3 +293,28 @@ add_filter('body_class', function ($classes) {
         return !preg_match('/^elementor-(kit-\d+|default|template-[\w-]+|page(-\d+)?)$/', $class);
     }));
 }, 999);
+
+/**
+ * Marka: kahverengi levhada altın Diib işareti ve otel adı.
+ * Panelden (Özelleştir > Site Kimliği) logo yüklenirse işaretin yerine o kullanılır.
+ */
+function diib_brand() {
+    $custom = (int) get_theme_mod('custom_logo');
+    $mark = $custom && wp_attachment_is_image($custom)
+        ? wp_get_attachment_image($custom, 'medium', false, ['class' => 'brand-mark', 'alt' => '', 'loading' => 'eager'])
+        : sprintf('<img class="brand-mark" src="%1$s" srcset="%1$s 1x, %2$s 2x" alt="" width="160" height="98" decoding="async">',
+            esc_url(diib_asset('logo-mark.png')), esc_url(diib_asset('logo-mark@2x.png')));
+    printf('<a class="brand" href="%s" aria-label="%s">%s<span class="brand-text">DIIB HOUSE<span>ŞANLIURFA</span></span></a>',
+        esc_url(home_url('/')), esc_attr__('Diib House ana sayfa', 'diib-house'), $mark);
+}
+
+/** Site simgesi: panelden Site Simgesi seçilmediyse Diib işareti kullanılır. */
+add_action('wp_head', function () {
+    if (has_site_icon()) {
+        return;
+    }
+    printf('<link rel="icon" href="%s" sizes="32x32">' . "\n", esc_url(diib_asset('favicon-32.png')));
+    printf('<link rel="icon" href="%s" sizes="512x512">' . "\n", esc_url(diib_asset('icon-512.png')));
+    printf('<link rel="apple-touch-icon" href="%s">' . "\n", esc_url(diib_asset('apple-touch-icon.png')));
+    echo '<meta name="theme-color" content="#5e321d">' . "\n";
+}, 3);
