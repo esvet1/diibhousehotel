@@ -1,0 +1,233 @@
+<?php
+defined('ABSPATH') || exit;
+
+function diib_setup() {
+    load_theme_textdomain('diib-house', get_template_directory() . '/languages');
+    add_theme_support('title-tag');
+    add_theme_support('post-thumbnails');
+    add_theme_support('automatic-feed-links');
+    add_theme_support('responsive-embeds');
+    add_theme_support('html5', ['caption', 'gallery', 'search-form', 'style', 'script']);
+    register_nav_menu('primary', __('Ana menü', 'diib-house'));
+}
+add_action('after_setup_theme', 'diib_setup');
+
+function diib_is_demo() {
+    return (bool) apply_filters('diib_is_demo', 'demo.diibhouse.com' === wp_parse_url(home_url(), PHP_URL_HOST));
+}
+
+add_filter('wp_headers', function ($headers) {
+    if (diib_is_demo()) {
+        $headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive';
+    }
+    return $headers;
+});
+
+add_filter('wp_robots', function ($robots) {
+    if (diib_is_demo()) {
+        $robots['noindex'] = true;
+        $robots['nofollow'] = true;
+    }
+    return $robots;
+}, 99);
+
+function diib_register_rooms() {
+    register_post_type('diib_room', [
+        'labels' => [
+            'name' => __('Odalar', 'diib-house'),
+            'singular_name' => __('Oda', 'diib-house'),
+            'add_new_item' => __('Yeni oda ekle', 'diib-house'),
+            'edit_item' => __('Odayı düzenle', 'diib-house'),
+        ],
+        'public' => true,
+        'has_archive' => 'odalar',
+        'rewrite' => ['slug' => 'odalar', 'with_front' => false],
+        'show_in_rest' => true,
+        'menu_icon' => 'dashicons-building',
+        'supports' => ['title', 'editor', 'excerpt', 'thumbnail', 'page-attributes', 'revisions'],
+    ]);
+}
+add_action('init', 'diib_register_rooms');
+
+require get_theme_file_path('room-details.php');
+
+add_action('pre_get_posts', function ($query) {
+    if (!is_admin() && $query->is_main_query() && $query->is_post_type_archive('diib_room')) {
+        $query->set('orderby', ['menu_order' => 'ASC', 'ID' => 'ASC']);
+    }
+});
+
+add_action('wp_loaded', function () {
+    // Tema her güncellendiğinde adres kurallarını bir kez yeniler; /odalar/ adresleri 404 vermesin.
+    $version = wp_get_theme(get_template())->get('Version');
+    if ($version !== get_option('diib_room_rewrite_revision')) {
+        flush_rewrite_rules(false);
+        update_option('diib_room_rewrite_revision', $version);
+    }
+    if (diib_is_demo() && !get_option('diib_catalog_revision') && !wp_installing()) {
+        require get_theme_file_path('demo-catalog.php');
+    }
+    if (diib_is_demo() && defined('RANK_MATH_VERSION')) {
+        // Rank Math's built-in Skip Now option keeps local SEO features available.
+        add_option('rank_math_registration_skip', true);
+    }
+}, 20);
+
+add_filter('rank_math/frontend/robots', function ($robots) {
+    if (diib_is_demo()) {
+        $robots['index'] = 'noindex';
+        $robots['follow'] = 'nofollow';
+    }
+    return $robots;
+}, PHP_INT_MAX);
+
+add_action('template_redirect', function () {
+    global $wp;
+    if (is_404() && get_option('diib_redirect_old_suite') && 'odalar/suit-oda' === trim($wp->request, '/')) {
+        wp_safe_redirect(diib_rooms_url(), 301);
+        exit;
+    }
+}, 1);
+
+function diib_asset($name) {
+    return get_theme_file_uri('assets/' . $name);
+}
+
+add_action('wp_enqueue_scripts', function () {
+    $version = wp_get_theme()->get('Version');
+    wp_enqueue_style('diib-site', diib_asset('site.css'), [], $version);
+    $deps = [];
+    if (is_front_page()) {
+        // GSAP yalnızca ana sayfadaki tek giriş animasyonu için yüklenir.
+        wp_enqueue_script('diib-gsap', diib_asset('gsap.js'), [], '3.13.0', ['in_footer' => true, 'strategy' => 'defer']);
+        $deps[] = 'diib-gsap';
+    }
+    wp_enqueue_script('diib-site', diib_asset('site.js'), $deps, $version, ['in_footer' => true, 'strategy' => 'defer']);
+});
+
+function diib_whatsapp_number() {
+    $number = preg_replace('/\D+/', '', (string) get_theme_mod('diib_whatsapp', '905052296263'));
+    return $number ?: '905052296263';
+}
+
+function diib_booking() {
+    return get_theme_mod('diib_booking') ?: 'https://wa.me/' . diib_whatsapp_number();
+}
+
+function diib_phone() {
+    return get_theme_mod('diib_phone', '+90 505 229 62 63') ?: '+90 505 229 62 63';
+}
+
+function diib_email() {
+    return sanitize_email(get_theme_mod('diib_email', 'info@diibhouse.com')) ?: 'info@diibhouse.com';
+}
+
+function diib_instagram() {
+    return get_theme_mod('diib_instagram', 'https://www.instagram.com/diiburfa/');
+}
+
+function diib_guide_url() {
+    $blog = (int) get_option('page_for_posts');
+    return $blog ? get_permalink($blog) : '';
+}
+
+function diib_rooms_query($exclude = 0) {
+    return new WP_Query([
+        'post_type' => 'diib_room',
+        'posts_per_page' => 30,
+        'post__not_in' => $exclude ? [$exclude] : [],
+        'orderby' => ['menu_order' => 'ASC', 'ID' => 'ASC'],
+        'no_found_rows' => true,
+    ]);
+}
+
+/** Rezervasyon talebini açan bağlantı. JavaScript yoksa doğrudan WhatsApp'a gider. */
+function diib_booking_link($label, $class = 'button', $room = '') {
+    printf('<a class="%1$s" href="%2$s" data-booking%3$s>%4$s</a>',
+        esc_attr($class), esc_url(diib_booking()), $room ? ' data-room="' . esc_attr($room) . '"' : '', $label);
+}
+
+function diib_rooms_url() {
+    return get_post_type_archive_link('diib_room');
+}
+
+function diib_page_url($slug) {
+    $page = get_page_by_path($slug);
+    $page_id = $page ? apply_filters('wpml_object_id', $page->ID, 'page', true) : 0;
+    if ($page_id && function_exists('pll_get_post')) {
+        $page_id = pll_get_post($page_id) ?: $page_id;
+    }
+    return $page_id ? get_permalink($page_id) : home_url('/' . $slug . '/');
+}
+
+add_action('customize_register', function ($customizer) {
+    $customizer->add_section('diib_hotel', ['title' => __('Otel ayarları', 'diib-house')]);
+    $text = [
+        'diib_hero_title' => [__('Ana sayfa başlığı', 'diib-house'), 'text', 'sanitize_text_field'],
+        'diib_hero_text' => [__('Ana sayfa kısa tanıtım', 'diib-house'), 'textarea', 'sanitize_textarea_field'],
+        'diib_whatsapp' => [__('WhatsApp numarası (90 ile başlayan)', 'diib-house'), 'text', 'sanitize_text_field'],
+        'diib_phone' => [__('Telefon', 'diib-house'), 'text', 'sanitize_text_field'],
+        'diib_email' => [__('E-posta', 'diib-house'), 'email', 'sanitize_email'],
+        'diib_instagram' => [__('Instagram bağlantısı', 'diib-house'), 'url', 'esc_url_raw'],
+        'diib_booking' => [__('Rezervasyon bağlantısı (boşsa WhatsApp)', 'diib-house'), 'url', 'esc_url_raw'],
+    ];
+    foreach ($text as $id => [$label, $type, $sanitize]) {
+        $customizer->add_setting($id, ['sanitize_callback' => $sanitize]);
+        $customizer->add_control($id, ['section' => 'diib_hotel', 'label' => $label, 'type' => $type]);
+    }
+    $customizer->add_setting('diib_hero_image', ['sanitize_callback' => 'absint']);
+    $customizer->add_control(new WP_Customize_Media_Control($customizer, 'diib_hero_image', [
+        'section' => 'diib_hotel',
+        'label' => __('Ana sayfa fotoğrafı', 'diib-house'),
+        'mime_type' => 'image',
+    ]));
+});
+
+/** Ana sayfa fotoğrafı: panelden seçilen görsel, yoksa temadaki avlu fotoğrafı. */
+function diib_hero_image($class = 'hero-image') {
+    $id = (int) get_theme_mod('diib_hero_image');
+    if ($id && wp_attachment_is_image($id)) {
+        return wp_get_attachment_image($id, 'full', false, [
+            'class' => $class, 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '100vw', 'decoding' => 'async',
+        ]);
+    }
+    return sprintf('<img class="%1$s" src="%2$s" srcset="%3$s 900w, %2$s 1800w" sizes="100vw" alt="" width="1800" height="1195" fetchpriority="high" decoding="async">',
+        esc_attr($class), esc_url(diib_asset('courtyard.jpg')), esc_url(diib_asset('courtyard-900.jpg')));
+}
+
+function diib_hero_title() {
+    return get_theme_mod('diib_hero_title') ?: __('Urfa’nın kalbinde, tarihin içinde.', 'diib-house');
+}
+
+function diib_hero_text() {
+    $text = get_theme_mod('diib_hero_text');
+    if (!$text && is_page()) {
+        $text = wp_strip_all_tags(strip_shortcodes(get_post_field('post_content', get_queried_object_id())));
+    }
+    return $text ?: __('Balıklıgöl’e yürüme mesafesinde, tarihi bir taş konakta butik otel.', 'diib-house');
+}
+
+function diib_image($id, $size = 'large', $attr = []) {
+    if (has_post_thumbnail($id)) {
+        return get_the_post_thumbnail($id, $size, $attr + ['loading' => 'lazy']);
+    }
+    $name = get_post_meta($id, '_diib_photo', true);
+    if (!in_array($name, ['standard.jpg', 'suite.jpg', 'courtyard.jpg'], true)) {
+        return '';
+    }
+    $alt = 'courtyard.jpg' === $name ? __('Otelin ortak avlusu', 'diib-house') : get_the_title($id);
+    return '<img loading="lazy" src="' . esc_url(diib_asset($name)) . '" alt="' . esc_attr($alt) . '">';
+}
+
+add_action('after_switch_theme', function () {
+    diib_register_rooms();
+    flush_rewrite_rules(false);
+    if (!diib_is_demo()) {
+        return;
+    }
+
+    update_option('blog_public', '0');
+    require get_theme_file_path('demo-content.php');
+});
+
+require get_theme_file_path('schema.php');
