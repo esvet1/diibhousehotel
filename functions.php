@@ -102,8 +102,23 @@ add_filter('rank_math/frontend/robots', function ($robots) {
 
 add_action('template_redirect', function () {
     global $wp;
-    if (is_404() && get_option('diib_redirect_old_suite') && 'odalar/suit-oda' === trim($wp->request, '/')) {
+    if (!is_404()) {
+        return;
+    }
+    $path = trim($wp->request, '/');
+    if (get_option('diib_redirect_old_suite') && 'odalar/suit-oda' === $path) {
         wp_safe_redirect(diib_rooms_url(), 301);
+        exit;
+    }
+    // Eski temadan kalan, Google'da hâlâ görünen adresler: en yakın yeni sayfaya kalıcı yönlendirme.
+    $old = [
+        'foto-galeri' => diib_rooms_url(),
+        'visyon-misyon' => diib_house_url() ?: home_url('/'),
+        'sikca-sorulan-sorular' => diib_house_url() ?: home_url('/'),
+        'ana-sayfa-1' => home_url('/'),
+    ];
+    if (isset($old[$path])) {
+        wp_safe_redirect($old[$path], 301);
         exit;
     }
 }, 1);
