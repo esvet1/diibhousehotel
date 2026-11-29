@@ -137,6 +137,11 @@ function diib_email() {
     return sanitize_email(get_theme_mod('diib_email', 'info@diibhouse.com')) ?: 'info@diibhouse.com';
 }
 
+/** E-posta bağlantısının gideceği adres. Boşsa sitede görünen adres kullanılır. */
+function diib_email_to() {
+    return sanitize_email(get_theme_mod('diib_email_to', '')) ?: diib_email();
+}
+
 function diib_instagram() {
     return get_theme_mod('diib_instagram', 'https://www.instagram.com/diiburfa/');
 }
@@ -201,7 +206,8 @@ add_action('customize_register', function ($customizer) {
         'diib_hero_text' => [__('Konak bölümü tanıtım metni', 'diib-house'), 'textarea', 'sanitize_textarea_field'],
         'diib_whatsapp' => [__('WhatsApp numarası (90 ile başlayan)', 'diib-house'), 'text', 'sanitize_text_field'],
         'diib_phone' => [__('Telefon', 'diib-house'), 'text', 'sanitize_text_field'],
-        'diib_email' => [__('E-posta', 'diib-house'), 'email', 'sanitize_email'],
+        'diib_email' => [__('E-posta (sitede görünen)', 'diib-house'), 'email', 'sanitize_email'],
+        'diib_email_to' => [__('E-postaların gideceği adres (boşsa yukarıdaki)', 'diib-house'), 'email', 'sanitize_email'],
         'diib_instagram' => [__('Instagram bağlantısı', 'diib-house'), 'url', 'esc_url_raw'],
         'diib_booking' => [__('Rezervasyon bağlantısı (boşsa WhatsApp)', 'diib-house'), 'url', 'esc_url_raw'],
     ];

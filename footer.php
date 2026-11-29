@@ -18,7 +18,7 @@ $diib_guide = diib_guide_url();
         <address>Yusufpaşa, 926. Sk. No: 32<br>63200 Eyyübiye / Şanlıurfa</address>
         <div class="footer-links">
             <a href="tel:<?php echo esc_attr(preg_replace('/[^\d+]/', '', diib_phone())); ?>"><?php echo esc_html(diib_phone()); ?></a>
-            <a href="mailto:<?php echo esc_attr(diib_email()); ?>"><?php echo esc_html(diib_email()); ?></a>
+            <a href="mailto:<?php echo esc_attr(diib_email_to()); ?>"><?php echo esc_html(diib_email()); ?></a>
             <?php if (diib_instagram()) : ?><a href="<?php echo esc_url(diib_instagram()); ?>">Instagram</a><?php endif; ?>
             <?php if ($diib_guide) : ?><a href="<?php echo esc_url($diib_guide); ?>"><?php esc_html_e('Şanlıurfa rehberi', 'diib-house'); ?></a><?php endif; ?>
         </div>
