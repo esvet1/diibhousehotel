@@ -480,3 +480,31 @@ add_action('admin_init', function () {
     }
     update_option('diib_hamamli_capacity_done', 1, false);
 });
+
+/**
+ * Paylaşım önizlemesi (WhatsApp, Facebook, X): kendi görseli olmayan sayfalarda
+ * otelin paylaşım görseli kullanılır. Oda ve yazı görselleri olduğu gibi kalır.
+ */
+function diib_default_share_image($image) {
+    if (!is_object($image) || !method_exists($image, 'add_image') || (method_exists($image, 'has_images') && $image->has_images())) {
+        return;
+    }
+    $image->add_image([
+        'url' => diib_asset('og-diibhouse.jpg'),
+        'width' => 1200,
+        'height' => 630,
+        'alt' => __('Diib House Otel, Şanlıurfa: kemerli taş avlu', 'diib-house'),
+        'type' => 'image/jpeg',
+    ]);
+}
+add_action('rank_math/opengraph/facebook/add_additional_images', 'diib_default_share_image');
+add_action('rank_math/opengraph/twitter/add_additional_images', 'diib_default_share_image');
+
+/** Rank Math yoksa temel paylaşım etiketleri. */
+add_action('wp_head', function () {
+    if (defined('RANK_MATH_VERSION')) {
+        return;
+    }
+    printf('<meta property="og:image" content="%s">' . "\n", esc_url(diib_asset('og-diibhouse.jpg')));
+    echo '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' . "\n";
+}, 5);
