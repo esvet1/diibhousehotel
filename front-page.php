@@ -5,7 +5,7 @@
         <img src="<?php echo esc_url(diib_asset('hero-konak.jpg')); ?>" alt="<?php esc_attr_e('Diib House’un kemerli taş avlusu, akşam ışıklarıyla', 'diib-house'); ?>" width="704" height="1068" fetchpriority="high" decoding="async">
     </picture>
     <div class="hero-inner shell" data-intro>
-        <img class="hero-mark" src="<?php echo esc_url(diib_asset('logo-mark@2x.png')); ?>" alt="" width="160" height="98">
+        <img class="hero-mark" src="<?php echo esc_url(diib_asset('logo-mark.webp')); ?>" srcset="<?php echo esc_url(diib_asset('logo-mark.webp')); ?> 160w, <?php echo esc_url(diib_asset('logo-mark@2x.webp')); ?> 320w" sizes="68px" alt="" width="160" height="98" decoding="async">
         <p class="intro-place"><?php esc_html_e('Eyyübiye, Şanlıurfa · Balıklıgöl’e yürüme mesafesinde', 'diib-house'); ?></p>
         <h1 id="hero-heading"><?php echo esc_html(diib_hero_title()); ?></h1>
         <p class="hero-lede"><?php esc_html_e('Tarihi taş konakta 11 oda. Tarihinizi ve kişi sayınızı yazın, resepsiyon WhatsApp’tan dönsün.', 'diib-house'); ?></p>

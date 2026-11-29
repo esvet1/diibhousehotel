@@ -7,6 +7,9 @@ function diib_setup() {
     add_theme_support('post-thumbnails');
     add_theme_support('automatic-feed-links');
     add_theme_support('responsive-embeds');
+    // Oda kartları için telefona uygun ara boyutlar (480 ve 640 px genişlik, oran korunur).
+    add_image_size('diib-card-480', 480, 0);
+    add_image_size('diib-card-640', 640, 0);
     add_theme_support('custom-logo', ['height' => 96, 'width' => 160, 'flex-height' => true, 'flex-width' => true]);
     add_theme_support('html5', ['caption', 'gallery', 'search-form', 'style', 'script']);
     // Eski temalardan otomatik taşınan menüler kullanılmasın diye yeni bir menü yeri.
@@ -102,9 +105,12 @@ function diib_asset($name) {
 }
 
 add_action('wp_head', function () {
-    // Başlık yazı tipini önceden yükle: ilk ekrandaki başlık ve oda levhaları kaymasın.
-    foreach (['barlow-condensed-latin-700-normal.woff2', 'barlow-latin-400-normal.woff2'] as $font) {
-        printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url(diib_asset('fonts/' . $font)));
+    // İlk ekranda kullanılan üç yazı tipi önceden yüklenir; ana sayfada avlu fotoğrafı da.
+    if (is_front_page()) {
+        printf('<link rel="preload" as="image" href="%s" type="image/webp" fetchpriority="high">' . "\n", esc_url(diib_asset('hero-konak.webp')));
+    }
+    foreach (['barlow-condensed-700-tr', 'barlow-condensed-600-tr', 'barlow-400-tr'] as $font) {
+        printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url(diib_asset('fonts/' . $font . '.woff2')));
     }
 }, 2);
 
@@ -119,6 +125,57 @@ add_action('wp_enqueue_scripts', function () {
     }
     wp_enqueue_script('diib-site', diib_asset('site.js'), $deps, $version, ['in_footer' => true, 'strategy' => 'defer']);
 });
+
+/**
+ * Eski temanın eklentisi (WT Tema Ayar / insur-addon) slider, sayaç, karusel gibi dosyalarını her sayfaya
+ * ekliyor; bu tema hiçbirini kullanmıyor. Eklenti geri dönüş için açık kalabilsin diye dosyaları
+ * yalnızca bu tema etkinken ziyaretçi sayfalarından çıkarıyoruz. Ardından jQuery'ye bağlı bir
+ * dosya kalmadıysa jQuery de yüklenmez.
+ */
+function diib_unused_asset($src) {
+    return is_string($src) && false !== strpos($src, '/plugins/insur-addon/');
+}
+
+function diib_trim_assets() {
+    if (is_admin()) {
+        return;
+    }
+    foreach ([wp_styles(), wp_scripts()] as $deps) {
+        foreach ((array) $deps->queue as $handle) {
+            if (isset($deps->registered[$handle]) && diib_unused_asset($deps->registered[$handle]->src)) {
+                $deps->dequeue($handle);
+            }
+        }
+    }
+    $scripts = wp_scripts();
+    $needs = function ($handle) use (&$needs, $scripts) {
+        $item = $scripts->registered[$handle] ?? null;
+        if (!$item) return false;
+        foreach ($item->deps as $dep) {
+            if ('jquery' === $dep || 'jquery-core' === $dep || $needs($dep)) return true;
+        }
+        return false;
+    };
+    foreach ((array) $scripts->queue as $handle) {
+        if (!in_array($handle, ['jquery', 'jquery-core', 'jquery-migrate'], true) && $needs($handle)) {
+            return;
+        }
+    }
+    foreach (['jquery', 'jquery-core', 'jquery-migrate'] as $handle) {
+        $scripts->dequeue($handle);
+    }
+}
+add_action('wp_enqueue_scripts', 'diib_trim_assets', PHP_INT_MAX);
+add_action('wp_print_footer_scripts', 'diib_trim_assets', 1);
+
+/** Chaty'nin stil dosyası sayfanın çizilmesini bekletmesin; düğmeler zaten sonradan gelir. */
+add_filter('style_loader_tag', function ($tag, $handle, $href) {
+    if (false !== strpos((string) $href, '/plugins/chaty/') && false === strpos($tag, 'onload=')) {
+        $tag = str_replace("media='all'", "media='print' onload=\"this.media='all'\"", $tag);
+        $tag = str_replace('media="all"', 'media="print" onload="this.media=\'all\'"', $tag);
+    }
+    return $tag;
+}, 10, 3);
 
 function diib_whatsapp_number() {
     $number = preg_replace('/\D+/', '', (string) get_theme_mod('diib_whatsapp', '905052296263'));
@@ -308,8 +365,8 @@ function diib_brand() {
     $custom = (int) get_theme_mod('custom_logo');
     $mark = $custom && wp_attachment_is_image($custom)
         ? wp_get_attachment_image($custom, 'medium', false, ['class' => 'brand-mark', 'alt' => '', 'loading' => 'eager'])
-        : sprintf('<img class="brand-mark" src="%1$s" srcset="%1$s 1x, %2$s 2x" alt="" width="160" height="98" decoding="async">',
-            esc_url(diib_asset('logo-mark.png')), esc_url(diib_asset('logo-mark@2x.png')));
+        : sprintf('<img class="brand-mark" src="%1$s" srcset="%1$s 160w, %2$s 320w" sizes="48px" alt="" width="160" height="98" decoding="async">',
+            esc_url(diib_asset('logo-mark.webp')), esc_url(diib_asset('logo-mark@2x.webp')));
     printf('<a class="brand" href="%s" aria-label="%s">%s<span class="brand-text">DIIB HOUSE<span>ŞANLIURFA</span></span></a>',
         esc_url(home_url('/')), esc_attr__('Diib House ana sayfa', 'diib-house'), $mark);
 }
@@ -324,3 +381,41 @@ add_action('wp_head', function () {
     printf('<link rel="apple-touch-icon" href="%s">' . "\n", esc_url(diib_asset('apple-touch-icon.png')));
     echo '<meta name="theme-color" content="#5e321d">' . "\n";
 }, 3);
+
+/** Yeni üretilen ara boyutlar JPEG yerine WebP olsun (sunucu desteklemiyorsa WordPress JPEG'de kalır). */
+add_filter('image_editor_output_format', function ($formats) {
+    $formats['image/jpeg'] = 'image/webp';
+    return $formats;
+});
+
+/**
+ * Daha önce yüklenmiş oda fotoğraflarına yeni kart boyutlarını üretir. Panelde her sayfa
+ * açılışında en fazla iki fotoğraf işlenir; bitince bir daha çalışmaz.
+ */
+add_action('admin_init', function () {
+    if (wp_doing_ajax() || get_option('diib_card_sizes_done') === '1' || get_transient('diib_card_sizes_lock')) {
+        return;
+    }
+    set_transient('diib_card_sizes_lock', 1, 60);
+    require_once ABSPATH . 'wp-admin/includes/image.php';
+    $ids = [];
+    foreach (get_posts(['post_type' => 'diib_room', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids']) as $room) {
+        $ids[] = (int) get_post_thumbnail_id($room);
+        $ids = array_merge($ids, wp_parse_id_list(get_post_meta($room, '_diib_gallery', true)));
+    }
+    $done = 0;
+    foreach (array_unique(array_filter($ids)) as $id) {
+        $meta = wp_get_attachment_metadata($id);
+        if (!$meta || ($meta['width'] ?? 0) <= 640 || isset($meta['sizes']['diib-card-640']) || get_post_meta($id, '_diib_card_sizes_tried', true)) {
+            continue;
+        }
+        update_post_meta($id, '_diib_card_sizes_tried', 1);
+        wp_update_image_subsizes($id);
+        if (++$done >= 2) {
+            delete_transient('diib_card_sizes_lock');
+            return;
+        }
+    }
+    update_option('diib_card_sizes_done', '1', false);
+    delete_transient('diib_card_sizes_lock');
+});
