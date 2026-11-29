@@ -326,7 +326,7 @@ function diib_hero_image($class = 'hero-image') {
 }
 
 function diib_hero_title() {
-    return get_theme_mod('diib_hero_title') ?: __('Urfa’nın kalbinde, tarihin içinde.', 'diib-house');
+    return get_theme_mod('diib_hero_title') ?: __('Şanlıurfa’da tarihi taş konak otel', 'diib-house');
 }
 
 function diib_hero_text() {

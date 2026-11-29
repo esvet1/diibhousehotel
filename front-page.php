@@ -6,9 +6,9 @@
     </picture>
     <div class="hero-inner shell" data-intro>
         <img class="hero-mark" src="<?php echo esc_url(diib_asset('logo-mark.webp')); ?>" srcset="<?php echo esc_url(diib_asset('logo-mark.webp')); ?> 160w, <?php echo esc_url(diib_asset('logo-mark@2x.webp')); ?> 320w" sizes="68px" alt="" width="160" height="98" decoding="async">
-        <p class="intro-place"><?php esc_html_e('Eyyübiye, Şanlıurfa · Balıklıgöl’e yürüme mesafesinde', 'diib-house'); ?></p>
+        <p class="intro-place"><?php esc_html_e('Eyyübiye, Şanlıurfa · Butik otel', 'diib-house'); ?></p>
         <h1 id="hero-heading"><?php echo esc_html(diib_hero_title()); ?></h1>
-        <p class="hero-lede"><?php esc_html_e('Tarihi taş konakta 11 oda. Tarihinizi ve kişi sayınızı yazın, resepsiyon WhatsApp’tan dönsün.', 'diib-house'); ?></p>
+        <p class="hero-lede"><?php esc_html_e('Urfa’nın kalbinde, tarihin içinde: Balıklıgöl’e yürüme mesafesinde, 175 yıllık konakta 11 oda.', 'diib-house'); ?></p>
         <div class="hero-actions">
             <a class="button hero-go" href="#odalar"><?php esc_html_e('Odaları ve fiyatları gör', 'diib-house'); ?></a>
             <?php diib_booking_link(esc_html__('Rezervasyon talebi', 'diib-house'), 'button button-ghost'); ?>
