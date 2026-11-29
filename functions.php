@@ -61,6 +61,8 @@ function diib_register_rooms() {
 }
 add_action('init', 'diib_register_rooms');
 
+require get_theme_file_path('lang-en.php');
+require get_theme_file_path('en-content.php');
 require get_theme_file_path('room-details.php');
 require get_theme_file_path('room-rates.php');
 require get_theme_file_path('room-import.php');
@@ -147,6 +149,7 @@ add_action('wp_enqueue_scripts', function () {
         $deps[] = 'diib-gsap';
     }
     wp_enqueue_script('diib-site', diib_asset('site.js'), $deps, $version, ['in_footer' => true, 'strategy' => 'defer']);
+    wp_localize_script('diib-site', 'diibText', diib_js_strings());
 });
 
 /**

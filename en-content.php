@@ -1,0 +1,299 @@
+<?php
+defined('ABSPATH') || exit;
+
+/**
+ * İngilizce içerik: Polylang'da "en" dili varsa panelde bir kez çalışır, her İngilizce sayfayı
+ * Türkçe aslına bağlar. Var olan çeviriler atlanır; içerik sonradan panelden düzenlenebilir.
+ * Bağlantılar {{tür:ad}} biçiminde yazılır ve aktarımdan sonra gerçek adreslerle değiştirilir.
+ */
+
+function diib_en_blocks(array $parts) {
+    $out = [];
+    foreach ($parts as $part) {
+        [$type, $value] = $part;
+        if ('h2' === $type) {
+            $out[] = "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">$value</h2>\n<!-- /wp:heading -->";
+        } elseif ('ul' === $type) {
+            $items = implode("\n", array_map(fn($li) => "<!-- wp:list-item -->\n<li>$li</li>\n<!-- /wp:list-item -->", $value));
+            $out[] = "<!-- wp:list -->\n<ul class=\"wp-block-list\">$items</ul>\n<!-- /wp:list -->";
+        } elseif ('html' === $type) {
+            $out[] = "<!-- wp:html -->\n$value\n<!-- /wp:html -->";
+        } else {
+            $out[] = "<!-- wp:paragraph -->\n<p>$value</p>\n<!-- /wp:paragraph -->";
+        }
+    }
+    return implode("\n\n", $out);
+}
+
+/** Odaların ortak "In the room" ve "Good to know" bölümleri. */
+function diib_en_room_common($guests) {
+    return [
+        ['h2', 'In the room'],
+        ['ul', ['Private bathroom', 'Air conditioning', 'Rooms in the mansion range from 25 to 35 m²', "Up to $guests guests", 'No TV, on purpose, for a quiet rest']],
+        ['h2', 'Good to know'],
+        ['ul', ['Check-in 14:00, check-out 11:00', 'We do not serve breakfast; Urfa’s affordable breakfast places are a few steps away', 'Street parking nearby; on busy days you can use the car park close by', 'For prices and availability, message us on WhatsApp and reception will reply']],
+    ];
+}
+
+function diib_en_catalog() {
+    $guide = '<a href="{{guide}}">Şanlıurfa guide</a>';
+    $gob = '<a href="{{post:how-to-get-to-gobeklitepe}}">how to get to Göbeklitepe</a>';
+    return [
+        // Sayfalar: kaynak, Türkçe sayfanın bulunma yolu
+        ['type' => 'page', 'source' => 'front', 'slug' => 'home', 'title' => 'Home', 'content' => '',
+            'seo_title' => 'Boutique Hotel in Şanlıurfa | Diib House – Walk to Balıklıgöl',
+            'seo_desc' => '11 rooms in a 175-year-old stone mansion, a 5-minute walk from Balıklıgöl in Şanlıurfa. See room prices and send a booking request on WhatsApp.'],
+        ['type' => 'page', 'source' => 'posts', 'slug' => 'guide', 'title' => 'Şanlıurfa Guide', 'content' => '',
+            'seo_desc' => 'A guide to Şanlıurfa: Göbeklitepe, Balıklıgöl, where to stay, what to eat and a two-day itinerary, from Diib House Hotel.'],
+        ['type' => 'page', 'source' => 'hakkimizda', 'slug' => 'about', 'title' => 'About the Mansion',
+            'seo_desc' => 'Diib House is a family-run boutique hotel in a 175-year-old stone mansion in Şanlıurfa’s protected old town, a 5-minute walk from Balıklıgöl.',
+            'content' => diib_en_blocks([
+                ['p', '<strong>Diib House Hotel</strong> is a family-run boutique hotel in a 175-year-old stone mansion inside the protected historic quarter of Şanlıurfa. Its walls are cut stone and its ceilings are traditional stone vaults; the house carries Urfa’s old stone architecture into the present day.'],
+                ['p', 'What our guests notice most is the quiet. There are no TVs in our rooms, on purpose: after a day of exploring the city we want you to rest within thick stone walls and simply listen to the silence. Every room has air conditioning and a private bathroom; rooms range from 25 to 35 m².'],
+                ['p', 'We are about a five-minute walk from Balıklıgöl. A 300-year-old mosque and the historic bazaar are also within walking distance, so you can explore most of the old city without a car.'],
+                ['p', "We do not serve breakfast, because Urfa has many affordable breakfast places and plenty of local dishes you should try beyond breakfast. We share our tips in our $guide."],
+                ['h2', 'Hotel information'],
+                ['ul', ['11 rooms: double, triple, family, large family (up to 6 guests) and a stone room with a hammam', 'Air conditioning and a private bathroom in every room; no TV', 'Check-in 14:00, check-out 11:00', 'No breakfast service', 'No airport shuttle; call us for transport information', 'Street parking; on busy days, a car park nearby', 'Address: Yusufpaşa, 926. Sk. No: 32, 63200 Eyyübiye / Şanlıurfa, Türkiye', 'Bookings and questions: <a href="https://wa.me/905052296263">WhatsApp</a> or <a href="tel:+905052296263">+90 505 229 62 63</a>']],
+            ])],
+        ['type' => 'page', 'source' => 'iletisim', 'slug' => 'contact', 'title' => 'Contact',
+            'seo_desc' => 'Contact Diib House Hotel in Şanlıurfa: WhatsApp and phone +90 505 229 62 63, address and map. A 5-minute walk from Balıklıgöl.',
+            'content' => diib_en_blocks([
+                ['p', 'WhatsApp is the fastest way to ask about prices and availability. Send us your check-in and check-out dates and the number of guests, and reception will reply.'],
+                ['html', '<p><a class="button" href="https://wa.me/905052296263">Message us on WhatsApp</a></p>'],
+                ['h2', 'Contact details'],
+                ['ul', ['Phone and WhatsApp: <a href="tel:+905052296263">+90 505 229 62 63</a>', 'Email: <a href="mailto:arifokkas@gmail.com">info@diibhouse.com</a>', 'Address: Yusufpaşa, 926. Sk. No: 32, 63200 Eyyübiye / Şanlıurfa, Türkiye']],
+                ['h2', 'Getting here'],
+                ['p', 'The mansion is a short walk from Balıklıgöl. <a href="https://www.google.com/maps/search/?api=1&amp;query=Diib+House+Yusufpa%C5%9Fa+926.+Sk.+No+32+Eyy%C3%BCbiye+%C5%9Eanl%C4%B1urfa">Open in Google Maps</a>'],
+                ['html', '<iframe title="Diib House map" src="https://maps.google.com/maps?q=Yusufpa%C5%9Fa%2C%20926.%20Sk.%20No%3A32%2C%2063200%20Eyy%C3%BCbiye%2F%C5%9Eanl%C4%B1urfa&amp;z=16&amp;output=embed" width="100%" height="360" style="border:0;border-radius:4px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'],
+            ])],
+
+        // Odalar
+        ['type' => 'diib_room', 'source' => 'standart-oda', 'slug' => 'standard-double-room', 'title' => 'Standard Double Room',
+            'excerpt' => 'A quiet double room with warm stone walls in a 175-year-old mansion, a short walk from Balıklıgöl.',
+            'content' => diib_en_blocks(array_merge([
+                ['h2', 'Quiet for two, between stone walls'],
+                ['p', 'Our standard double room is a simple, calm room for two in the 175-year-old stone mansion of Diib House. The walls are cut stone and the ceiling is a traditional vault. Thick stone walls keep the room cool in summer and warm in winter, but what you will notice most is the quiet.'],
+                ['p', 'There is no TV in the room. We see that as a choice, not something missing: after a day at Balıklıgöl, in the bazaar and in the streets of Urfa, you rest in the silence of the stones. Air conditioning and a private bathroom complete the comfort.'],
+                ['p', 'The mansion is inside the protected old town, about a five-minute walk from Balıklıgöl, with a 300-year-old mosque and the historic bazaar close by. There are four rooms of this type, so it is usually the easiest choice for two travellers.'],
+                ['p', "We do not serve breakfast, because in Urfa the best breakfast is out on the street, with affordable breakfast places nearby and many dishes worth trying. Our tips are in our $guide."],
+            ], diib_en_room_common(2)))],
+        ['type' => 'diib_room', 'source' => 'uc-kisilik-oda', 'slug' => 'triple-room', 'title' => 'Triple Room',
+            'excerpt' => 'A stone room for three: friends, families with one child or three colleagues travelling together.',
+            'content' => diib_en_blocks(array_merge([
+                ['h2', 'A stone room for three'],
+                ['p', 'Our triple room is for groups of friends, families with one child or three people travelling for work. The cut-stone walls and vaulted ceiling of the 175-year-old Diib House mansion are kept in this room too. There are four rooms of this type.'],
+                ['p', 'The room has air conditioning and its own private bathroom. We did not add a TV: Diib House is a family hotel and the thing our guests mention most is the quiet. In the evening you will not hear the city through the thick stone walls.'],
+                ['p', 'The mansion is inside the protected old town. Balıklıgöl is about a five-minute walk away, with a 300-year-old mosque and the historic bazaar nearby, so three of you can see most of the old city on foot.'],
+                ['p', "We do not serve breakfast; Urfa’s breakfast places are affordable and varied, and there is a lot more to try. See our $guide for ideas."],
+            ], diib_en_room_common(3)))],
+        ['type' => 'diib_room', 'source' => 'aile-odasi', 'slug' => 'family-room', 'title' => 'Family Room for 4',
+            'excerpt' => 'A quiet room for families of four in a historic stone mansion near Balıklıgöl.',
+            'content' => diib_en_blocks(array_merge([
+                ['h2', 'For families of four'],
+                ['p', 'Our family room sleeps up to four. Diib House is a family hotel, and we know that for families with children peace and quiet matter most. The cut-stone walls and vaulted ceiling of the 175-year-old mansion keep outside noise out.'],
+                ['p', 'The room has air conditioning and a private bathroom. There is no TV; after a day of sightseeing, a calm room makes it easier for everyone to fall asleep. There is one room of this type, so we recommend asking about your dates early.'],
+                ['p', 'The location is easy with children: the mansion is inside the protected old town, about a five-minute walk from Balıklıgöl. Feeding the fish, wandering the bazaar or going out for dinner are all a few minutes on foot.'],
+                ['p', "We do not serve breakfast: Urfa’s breakfast places are affordable and practical for families. Our favourite local dishes are in our $guide."],
+            ], diib_en_room_common(4)))],
+        ['type' => 'diib_room', 'source' => 'genis-aile-odasi', 'slug' => 'large-family-room', 'title' => 'Large Family Room for 6',
+            'excerpt' => 'Our largest room, for up to six guests: large families or small groups who want to stay together.',
+            'content' => diib_en_blocks(array_merge([
+                ['h2', 'For large families and small groups, up to six guests'],
+                ['p', 'Our large family room sleeps up to six, so big families or small groups travelling together can stay in one room instead of splitting up. There is one room of this type in the mansion.'],
+                ['p', 'The room has the cut-stone walls and vaulted ceiling of the 175-year-old Diib House mansion, with air conditioning and a private bathroom. There is no TV; Diib House is a family hotel and its best feature is the quiet.'],
+                ['p', 'The mansion is inside the protected old town, about a five-minute walk from Balıklıgöl, with a 300-year-old mosque and the historic bazaar close by. Even as a large group you can explore the old city without a car.'],
+                ['p', "We do not serve breakfast; Urfa’s breakfast places are affordable and easy for groups. For the rest of Urfa’s food, see our $guide."],
+            ], diib_en_room_common(6)))],
+        ['type' => 'diib_room', 'source' => 'hamamli-tas-oda', 'slug' => 'stone-room-with-hammam', 'title' => 'Stone Room with Hammam',
+            'excerpt' => 'A double room with stone walls and its own traditional hammam section.',
+            'content' => diib_en_blocks(array_merge([
+                ['h2', 'A double room with a traditional hammam'],
+                ['p', 'The Stone Room with Hammam is the most special room in the mansion: a double room with a stone-walled sleeping area next to its own traditional hammam section. There is one room of this type.'],
+                ['p', 'The cut-stone walls and vaulted ceiling of the 175-year-old Diib House mansion are at their most striking here. The room has air conditioning. There is no TV; this room is for listening to the silence of the stones and resting after the journey.'],
+                ['p', 'The mansion is inside the protected old town, about a five-minute walk from Balıklıgöl, with a 300-year-old mosque and the historic bazaar within walking distance.'],
+                ['p', "We do not serve breakfast; Urfa’s breakfast places are affordable and there is plenty to try in the city. Our tips are in our $guide."],
+            ], diib_en_room_common(2)))],
+
+        // Rehber yazıları
+        ['type' => 'post', 'source' => 'gobeklitepeye-nasil-gidilir', 'slug' => 'how-to-get-to-gobeklitepe', 'title' => 'How to Get to Göbeklitepe from Şanlıurfa',
+            'excerpt' => 'Getting from central Şanlıurfa to Göbeklitepe by car, taxi, tour or municipal bus, with practical tips for your visit.',
+            'content' => diib_en_blocks([
+                ['p', 'Göbeklitepe is about 17 km east of central Şanlıurfa, near the Örencik neighbourhood. Most visitors stay in the city and go on a day trip.'],
+                ['h2', 'Ways to get there'],
+                ['ul', ['<strong>Your own or a rental car:</strong> the most flexible option. There is parking at the site. The drive usually takes around half an hour, depending on traffic.', '<strong>Taxi:</strong> easy to find in the old town. Agree on a pick-up time with the driver or keep their number for the way back.', '<strong>Tour:</strong> day tours combine Göbeklitepe with Karahantepe or Harran.', '<strong>Municipal bus:</strong> Şanlıurfa Metropolitan Municipality runs buses to Göbeklitepe. Routes and times can change, so check the latest information with the municipality before you go.']],
+                ['h2', 'Tips for your visit'],
+                ['ul', ['Go early in the morning: it is cooler and less crowded.', 'Take time for the visitor centre and exhibition at the entrance; they give you the context before you walk around the excavation.', 'There is an entrance fee. For current prices, Museum Pass (Müzekart) validity and opening hours, see muze.gov.tr.', 'The summer sun is strong: bring a hat and water.']],
+                ['h2', 'Where to stay for Göbeklitepe'],
+                ['p', 'Most visitors stay in the city, go to Göbeklitepe in the morning and explore the old town in the afternoon. Diib House is in a 175-year-old stone mansion about a five-minute walk from Balıklıgöl. <a href="{{rooms}}">See our rooms</a> or message us on WhatsApp with your dates.'],
+            ])],
+        ['type' => 'post', 'source' => 'sanliurfa-2-gunluk-gezi-rotasi', 'slug' => 'sanliurfa-2-day-itinerary', 'title' => 'Şanlıurfa in Two Days: An Itinerary',
+            'excerpt' => 'Two days in Şanlıurfa: day one on foot around the old town and Balıklıgöl, day two at Göbeklitepe and around.',
+            'content' => diib_en_blocks([
+                ['p', 'You can see Şanlıurfa in two days. Give the first day to the old town and the second to the Taş Tepeler (Stone Hills) sites, and you will see the highlights without rushing.'],
+                ['h2', 'Day 1: The old town on foot'],
+                ['ul', ['<strong>Morning:</strong> Balıklıgöl, the Halil-ür Rahman Mosque and Ayn Zeliha Lake. Mornings are cool and calm.', '<strong>Midday:</strong> the covered bazaars and Gümrük Hanı. Stop in the courtyard for a mırra or a tea.', '<strong>Afternoon:</strong> Şanlıurfa Archaeology Museum and Haleplibahçe Mosaic Museum. Seeing the museum before Göbeklitepe makes the next day easier to understand.', '<strong>Evening:</strong> sunset below Urfa Castle, then dinner in the old town.']],
+                ['h2', 'Day 2: Göbeklitepe and around'],
+                ['ul', ["<strong>Morning:</strong> Göbeklitepe, about 17 km east of the city centre; it is less crowded early. Here is $gob.", '<strong>Afternoon:</strong> depending on your time, Karahantepe or Harran. They are in different directions, so you may need to choose one.', '<strong>Evening:</strong> back to the city to rest.']],
+                ['h2', 'Getting around'],
+                ['ul', ['Most sights in the old town are within walking distance of each other.', 'For Göbeklitepe, Karahantepe and Harran, a rental car, a taxi or a tour is easiest. Check the municipality for current Göbeklitepe bus times.', 'For opening hours and entrance fees of museums and sites, see muze.gov.tr.']],
+                ['h2', 'Where to stay'],
+                ['p', 'Day one is done entirely on foot, so staying in the old town saves time. Diib House is a 175-year-old stone mansion about a five-minute walk from Balıklıgöl; <a href="{{rooms}}">see our rooms</a>.'],
+            ])],
+        ['type' => 'post', 'source' => 'sanliurfada-nerede-kalinir', 'slug' => 'where-to-stay-in-sanliurfa', 'title' => 'Where to Stay in Şanlıurfa: Old Town or New Town?',
+            'excerpt' => 'Old town or new town? The pros of staying near Balıklıgöl in Şanlıurfa and what to keep in mind.',
+            'content' => diib_en_blocks([
+                ['p', 'The first question most visitors to Şanlıurfa ask is whether to stay in the old town or in a hotel in the newer districts. The answer depends on what you want to do.'],
+                ['h2', 'The old town: around Balıklıgöl and the bazaar'],
+                ['p', 'The historic city is gathered around Balıklıgöl, Urfa Castle and the covered bazaars. Stay here and you can spend most of the day on foot: Balıklıgöl in the morning, the bazaar at midday, tea below the castle in the evening. Many places to stay here are restored stone mansions with characterful rooms, and there are only a few rooms in each.'],
+                ['ul', ['Plus: walking distance to the historic sights and places to eat', 'Plus: cool, quiet rooms in stone mansions', 'Keep in mind: narrow streets mean you cannot always drive to the door; street parking and nearby car parks are used']],
+                ['h2', 'The newer districts'],
+                ['p', 'The newer areas spreading out from the centre have larger, chain-style hotels. They can suit travellers with a car, business visitors or anyone looking for facilities such as a pool or gym. To reach the historic centre you will usually need a car or taxi.'],
+                ['h2', 'Where to stay for Göbeklitepe'],
+                ['p', "Göbeklitepe is about 17 km east of the city centre, and most visitors stay in the city and go on a day trip. Going to Göbeklitepe early and exploring the old town in the afternoon is a practical way to see Urfa’s highlights in two days. Here is $gob."],
+                ['h2', 'Diib House Hotel'],
+                ['p', 'Diib House is a 175-year-old stone mansion inside the protected old town, about a five-minute walk from Balıklıgöl. It has 11 rooms with cut-stone walls and vaulted ceilings; every room has air conditioning and a private bathroom, and there are no TVs. We do not serve breakfast because there are plenty of affordable breakfast places nearby. <a href="{{rooms}}">See our rooms and capacities</a>.'],
+            ])],
+        ['type' => 'post', 'source' => 'sanliurfada-ne-yenir', 'slug' => 'what-to-eat-in-sanliurfa', 'title' => 'What to Eat in Şanlıurfa: Dishes You Should Try',
+            'excerpt' => 'Isot, çiğ köfte, Urfa kebab, liver, şıllık and mırra: what to try in Şanlıurfa’s kitchen.',
+            'content' => diib_en_blocks([
+                ['p', 'Şanlıurfa has one of the richest regional cuisines in Türkiye. That is why we do not serve breakfast at Diib House: we suggest our guests start the day at the city’s own tables.'],
+                ['h2', 'Isot'],
+                ['p', 'Urfa’s own dried pepper. It is dark, slightly smoky and has a gentle, sweetish heat. It goes into many dishes, from çiğ köfte and kebabs to breakfast eggs and salads. Pick some up at the bazaar before you leave.'],
+                ['h2', 'Çiğ köfte'],
+                ['p', 'Seen as a symbol of Urfa, çiğ köfte is made by kneading fine bulgur with isot for a long time. You will find meat and meat-free versions in the bazaar.'],
+                ['h2', 'Kebabs and liver'],
+                ['ul', ['<strong>Urfa kebab:</strong> a mild minced-meat kebab served with grilled peppers, tomatoes and onions.', '<strong>Liver kebab:</strong> eaten at breakfast in Urfa too; liver on skewers with isot and greens.', '<strong>Lahmacun:</strong> thin dough topped with a mince mixture rich in isot.']],
+                ['h2', 'Sweets and drinks'],
+                ['ul', ['<strong>Şıllık:</strong> a traditional dessert of thin crepe-like pastry, walnuts or pistachios and syrup.', '<strong>Mırra:</strong> a very strong, bitter coffee served in tiny cups. Try it in the courtyard of an old caravanserai.', '<strong>Menengiç coffee:</strong> made from wild pistachio, milky and smooth.']],
+                ['h2', 'Where to have breakfast'],
+                ['p', 'The old town, especially around Balıklıgöl and the bazaar, has affordable breakfast places and liver grills. Having breakfast somewhere different each morning is one of the nicest ways to get to know Urfa. For planning your days, see our <a href="{{post:sanliurfa-2-day-itinerary}}">two-day itinerary</a>.'],
+            ])],
+    ];
+}
+
+/** Türkçe aslı bulur. */
+function diib_en_source_id(array $item) {
+    if ('front' === $item['source']) {
+        return (int) get_option('page_on_front');
+    }
+    if ('posts' === $item['source']) {
+        return (int) get_option('page_for_posts');
+    }
+    $found = get_page_by_path($item['source'], OBJECT, $item['type']);
+    return $found ? (int) $found->ID : 0;
+}
+
+/** {{guide}}, {{rooms}}, {{post:ad}} bağlantılarını İngilizce adreslerle değiştirir. */
+function diib_en_resolve_links($content) {
+    return preg_replace_callback('/\{\{(guide|rooms|post:[a-z0-9-]+)\}\}/', function ($m) {
+        if ('guide' === $m[1]) {
+            $guide = function_exists('pll_get_post') ? pll_get_post((int) get_option('page_for_posts'), 'en') : 0;
+            return $guide ? get_permalink($guide) : home_url('/en/');
+        }
+        if ('rooms' === $m[1]) {
+            return function_exists('pll_home_url') ? trailingslashit(pll_home_url('en')) . 'odalar/' : home_url('/en/odalar/');
+        }
+        $post = get_page_by_path(substr($m[1], 5), OBJECT, 'post');
+        return $post ? get_permalink($post) : home_url('/en/');
+    }, $content);
+}
+
+function diib_en_import() {
+    if (!function_exists('pll_languages_list') || !in_array('en', (array) pll_languages_list(), true)
+        || get_option('diib_en_import_done') || get_transient('diib_en_import_lock')) {
+        return;
+    }
+    set_transient('diib_en_import_lock', 1, 120);
+    $default = pll_default_language();
+
+    // Dili atanmamış Türkçe içerikleri varsayılan dile ata.
+    foreach (get_posts(['post_type' => ['post', 'page', 'diib_room'], 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids', 'lang' => '']) as $id) {
+        if (!pll_get_post_language($id)) {
+            pll_set_post_language($id, $default);
+        }
+    }
+    foreach (get_terms(['taxonomy' => 'category', 'hide_empty' => false, 'lang' => '']) as $term) {
+        if (!pll_get_term_language($term->term_id)) {
+            pll_set_term_language($term->term_id, $default);
+        }
+    }
+
+    // İngilizce kategori: "Guide" (Türkçe varsayılan kategoriye bağlı).
+    $tr_cat = (int) get_option('default_category');
+    $en_cat = pll_get_term($tr_cat, 'en');
+    if (!$en_cat) {
+        $made = wp_insert_term('Guide', 'category', ['slug' => 'guide']);
+        if (!is_wp_error($made)) {
+            $en_cat = (int) $made['term_id'];
+            pll_set_term_language($en_cat, 'en');
+            pll_save_term_translations([$default => $tr_cat, 'en' => $en_cat]);
+        }
+    }
+
+    $created = [];
+    foreach (diib_en_catalog() as $item) {
+        $source = diib_en_source_id($item);
+        if (!$source || pll_get_post($source, 'en')) {
+            continue;
+        }
+        $src = get_post($source);
+        $id = wp_insert_post(wp_slash([
+            'post_type' => $item['type'],
+            'post_status' => $src->post_status,
+            'post_title' => $item['title'],
+            'post_name' => $item['slug'],
+            'post_content' => $item['content'],
+            'post_excerpt' => $item['excerpt'] ?? '',
+            'menu_order' => $src->menu_order,
+            'post_author' => $src->post_author,
+            'post_category' => 'post' === $item['type'] && $en_cat ? [$en_cat] : [],
+        ]), true);
+        if (is_wp_error($id)) {
+            continue;
+        }
+        pll_set_post_language($id, 'en');
+        $translations = pll_get_post_translations($source);
+        $translations['en'] = $id;
+        $translations[$default] = $source;
+        pll_save_post_translations($translations);
+        // Fotoğraf, galeri, oda bilgileri, sayfa şablonu
+        foreach (['_thumbnail_id', '_wp_page_template', '_diib_inventory', '_diib_capacity', '_diib_price', '_diib_bed', '_diib_size', '_diib_amenities', '_diib_gallery'] as $key) {
+            $value = get_post_meta($source, $key, true);
+            if ('' !== $value && null !== $value) {
+                update_post_meta($id, $key, $value);
+            }
+        }
+        if (!empty($item['seo_title'])) {
+            update_post_meta($id, 'rank_math_title', $item['seo_title']);
+        }
+        if (!empty($item['seo_desc'])) {
+            update_post_meta($id, 'rank_math_description', $item['seo_desc']);
+        }
+        $created[] = $id;
+    }
+
+    // Bağlantıları gerçek İngilizce adreslerle değiştir (tüm sayfalar oluşturulduktan sonra).
+    foreach ($created as $id) {
+        $content = get_post_field('post_content', $id);
+        $resolved = diib_en_resolve_links($content);
+        if ($resolved !== $content) {
+            wp_update_post(wp_slash(['ID' => $id, 'post_content' => $resolved]));
+        }
+    }
+
+    // İngilizce ana sayfa /en/home değil /en/ olsun (Polylang: "ana sayfa adresinde dil kodu").
+    $pll = get_option('polylang');
+    if (is_array($pll) && empty($pll['redirect_lang'])) {
+        $pll['redirect_lang'] = 1;
+        update_option('polylang', $pll);
+    }
+    // Polylang dil önbelleği (ana sayfa çevirisi vb.) yenilensin: /en/ doğru sayfayı göstersin.
+    if (function_exists('PLL') && isset(PLL()->model) && method_exists(PLL()->model, 'clean_languages_cache')) {
+        PLL()->model->clean_languages_cache();
+    }
+    delete_transient('pll_languages_list');
+    flush_rewrite_rules(false);
+    update_option('diib_en_import_done', time(), false);
+    delete_transient('diib_en_import_lock');
+}
+add_action('admin_init', 'diib_en_import', 30);

@@ -29,7 +29,7 @@ function diib_hms_room_map() {
 }
 
 function diib_hms_room_id($id = 0) {
-    return diib_hms_room_map()[get_post_field('post_name', $id ?: get_the_ID())] ?? 0;
+    return diib_hms_room_map()[get_post_field('post_name', diib_source_room_id($id ?: get_the_ID()))] ?? 0;
 }
 
 /** Bir gecelik sorgu: [HMS oda no => gecelik fiyat] ya da hata halinde null. */

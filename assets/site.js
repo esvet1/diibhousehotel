@@ -97,6 +97,7 @@
     });
 
     /* Rezervasyon talebi: tarih, kişi ve adla hazır WhatsApp mesajı */
+    const T = window.diibText || {};
     const dialog = document.getElementById('diib-booking');
     if (dialog && typeof dialog.showModal === 'function') {
         const form = dialog.querySelector('form');
@@ -147,24 +148,24 @@
             const option = field('room').selectedOptions[0];
             const capacity = Number(option.dataset.capacity);
             let problem = '';
-            if (!arrival || !departure) problem = 'Giriş ve çıkış tarihini seçin.';
-            else if (arrival < today) problem = 'Giriş tarihi bugünden önce olamaz.';
-            else if (departure <= arrival) problem = 'Çıkış tarihi girişten sonra olmalı.';
-            else if (capacity && adults + children > capacity) problem = `Bu oda en fazla ${capacity} kişilik. Daha büyük bir oda ya da "Fark etmez" seçin.`;
-            else if (!name) problem = 'Adınızı ve soyadınızı yazın.';
+            if (!arrival || !departure) problem = T.pickDates;
+            else if (arrival < today) problem = T.pastArrival;
+            else if (departure <= arrival) problem = T.order;
+            else if (capacity && adults + children > capacity) problem = T.capacity.replace('%d', capacity);
+            else if (!name) problem = T.name;
             if (problem) {
                 error.textContent = problem;
                 return;
             }
             const lines = [
-                'Merhaba Diib House, rezervasyon talebim:',
-                `Oda: ${field('room').value ? option.textContent.trim() : 'Fark etmez'}`,
-                `Giriş: ${human(arrival)}`,
-                `Çıkış: ${human(departure)} (${nights(arrival, departure)} gece)`,
-                `Yetişkin: ${adults}`,
-                `Çocuk: ${children}`,
-                `Ad soyad: ${name}`,
-                'Müsaitlik ve fiyat bilgisi rica ederim.',
+                T.hello,
+                `${T.room}: ${field('room').value ? option.textContent.trim() : T.anyRoom}`,
+                `${T.in}: ${human(arrival)}`,
+                `${T.out}: ${human(departure)} (${nights(arrival, departure)} ${T.nights})`,
+                `${T.adults}: ${adults}`,
+                `${T.children}: ${children}`,
+                `${T.fullName}: ${name}`,
+                T.ask,
             ];
             const url = `https://wa.me/${dialog.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
             dialog.close();

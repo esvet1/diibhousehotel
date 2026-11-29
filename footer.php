@@ -14,8 +14,8 @@ $diib_guide = diib_guide_url();
 </main>
 <footer class="footer">
     <div class="shell footer-inner">
-        <div class="footer-brand"><img src="<?php echo esc_url(diib_asset('logo-mark.webp')); ?>" srcset="<?php echo esc_url(diib_asset('logo-mark.webp')); ?> 160w, <?php echo esc_url(diib_asset('logo-mark@2x.webp')); ?> 320w" sizes="96px" alt="" width="160" height="98" loading="lazy" decoding="async"><p>Diib House<br><span>Urfa’nın kalbinde, tarihin içinde.</span></p></div>
-        <address>Yusufpaşa, 926. Sk. No: 32<br>63200 Eyyübiye / Şanlıurfa</address>
+        <div class="footer-brand"><img src="<?php echo esc_url(diib_asset('logo-mark.webp')); ?>" srcset="<?php echo esc_url(diib_asset('logo-mark.webp')); ?> 160w, <?php echo esc_url(diib_asset('logo-mark@2x.webp')); ?> 320w" sizes="96px" alt="" width="160" height="98" loading="lazy" decoding="async"><p>Diib House<br><span><?php esc_html_e('Urfa’nın kalbinde, tarihin içinde.', 'diib-house'); ?></span></p></div>
+        <address><?php esc_html_e('Yusufpaşa, 926. Sk. No: 32', 'diib-house'); ?><br><?php esc_html_e('63200 Eyyübiye / Şanlıurfa', 'diib-house'); ?></address>
         <div class="footer-links">
             <a href="tel:<?php echo esc_attr(preg_replace('/[^\d+]/', '', diib_phone())); ?>"><?php echo esc_html(diib_phone()); ?></a>
             <a href="mailto:<?php echo esc_attr(diib_email_to()); ?>"><?php echo esc_html(diib_email()); ?></a>

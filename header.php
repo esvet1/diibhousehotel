@@ -23,6 +23,7 @@
                 <?php endif; ?>
                 <a href="<?php echo esc_url(diib_contact_url()); ?>"><?php esc_html_e('İletişim', 'diib-house'); ?></a>
             <?php endif; ?>
+            <?php diib_language_link(); ?>
         </nav>
         <?php diib_booking_link(esc_html__('Rezervasyon talebi', 'diib-house'), 'button desktop-book'); ?>
     </div>

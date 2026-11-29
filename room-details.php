@@ -66,6 +66,9 @@ function diib_room_price_html($id = 0) {
     if (!$price) {
         return '<span class="price price-ask">' . esc_html__('Fiyat için sorun', 'diib-house') . '</span>';
     }
+    if (diib_is_english()) {
+        return '<span class="price"><small>From</small> <strong>₺' . esc_html(number_format($price, 0, '.', ',')) . '</strong> <small>per night</small></span>';
+    }
     // "Gecelik 1.234 ₺'den başlayan": HMS sayfasındaki ifadeyle aynı.
     return '<span class="price"><small>' . esc_html__('Gecelik', 'diib-house') . '</small> <strong>'
         . esc_html(number_format($price, 0, ',', '.') . ' ₺') . '</strong><small>' . esc_html__('’den başlayan', 'diib-house') . '</small></span>';
