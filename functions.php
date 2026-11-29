@@ -22,6 +22,13 @@ function diib_is_demo() {
 }
 
 add_filter('wp_headers', function ($headers) {
+    // Temel güvenlik başlıkları
+    $headers['X-Content-Type-Options'] = 'nosniff';
+    $headers['X-Frame-Options'] = 'SAMEORIGIN';
+    $headers['Referrer-Policy'] = 'strict-origin-when-cross-origin';
+    if (is_ssl()) {
+        $headers['Strict-Transport-Security'] = 'max-age=31536000';
+    }
     if (diib_is_demo()) {
         $headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive';
     }
@@ -273,6 +280,9 @@ add_action('customize_register', function ($customizer) {
         'diib_email' => [__('E-posta (sitede görünen)', 'diib-house'), 'email', 'sanitize_email'],
         'diib_email_to' => [__('E-postaların gideceği adres (boşsa yukarıdaki)', 'diib-house'), 'email', 'sanitize_email'],
         'diib_instagram' => [__('Instagram bağlantısı', 'diib-house'), 'url', 'esc_url_raw'],
+        'diib_maps' => [__('Google İşletme Profili / harita bağlantısı', 'diib-house'), 'url', 'esc_url_raw'],
+        'diib_checkin' => [__('Giriş saati (SS:DD, ör. 14:00)', 'diib-house'), 'text', 'sanitize_text_field'],
+        'diib_checkout' => [__('Çıkış saati (SS:DD, ör. 11:00)', 'diib-house'), 'text', 'sanitize_text_field'],
         'diib_booking' => [__('Rezervasyon bağlantısı (boşsa WhatsApp)', 'diib-house'), 'url', 'esc_url_raw'],
     ];
     foreach ($text as $id => [$label, $type, $sanitize]) {
@@ -425,4 +435,47 @@ add_action('admin_init', function () {
     }
     update_option('diib_card_sizes_done', '1', false);
     delete_transient('diib_card_sizes_lock');
+});
+
+add_action('send_headers', function () {
+    header_remove('X-Powered-By');
+});
+
+/** robots.txt: eklentilerin eklediği ikinci "User-agent: *" grubunu tek grupta birleştirir. */
+add_filter('robots_txt', function ($output) {
+    $rules = [];
+    $other = [];
+    $group = null;
+    foreach (preg_split('/\r?\n/', (string) $output) as $line) {
+        $line = trim($line);
+        if ('' === $line) {
+            continue;
+        }
+        if (preg_match('/^user-agent:\s*(.+)$/i', $line, $m)) {
+            $group = trim($m[1]);
+            continue;
+        }
+        if (preg_match('/^sitemap:/i', $line)) {
+            $other[] = $line;
+            continue;
+        }
+        if ('*' === $group) {
+            $rules[] = $line;
+        } else {
+            return $output; // başka botlara özel kurallar varsa dokunma
+        }
+    }
+    return "User-agent: *\n" . implode("\n", array_unique($rules)) . "\n\n" . implode("\n", array_unique($other)) . "\n";
+}, 999);
+
+/** Bir kerelik: Hamamlı Taş Oda çift kişilik (kapasite 2). */
+add_action('admin_init', function () {
+    if (get_option('diib_hamamli_capacity_done')) {
+        return;
+    }
+    $room = get_page_by_path('hamamli-tas-oda', OBJECT, 'diib_room');
+    if ($room && !(int) get_post_meta($room->ID, '_diib_capacity', true)) {
+        update_post_meta($room->ID, '_diib_capacity', 2);
+    }
+    update_option('diib_hamamli_capacity_done', 1, false);
 });

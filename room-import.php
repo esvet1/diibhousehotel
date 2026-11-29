@@ -12,7 +12,7 @@ function diib_room_catalog() {
         'uc-kisilik-oda' => ['3 Kişilik Aile Odası', 4, 3, 'uc-kisilik', 'Üç kişilik aileler için iki ayrı yataklı oda seçeneği. Galeride bu oda kategorisindeki farklı oda düzenlerini görebilirsiniz.', ['Taş kemer ve çift kişilik yatak', 'Kubbeli tavan ve kemerli nişler', 'Odanın oturma ve yatak alanı', 'İki ayrı yatağın göründüğü oda düzeni']],
         'aile-odasi' => ['4 Kişilik Aile Odası', 1, 4, 'aile', 'Şanlıurfa’yı birlikte keşfeden dört kişilik aileler için Diib House’ta bir konaklama seçeneği.', ['Dört kişilik aile odasında yataklar ve duvar halısı']],
         'genis-aile-odasi' => ['6 Kişilik Aile Odası', 1, 6, 'genis-aile', 'Altı kişiye kadar konaklama sunan aile odası. Yatak alanları ve taş duvar detayları için fotoğraf galerisine göz atın.', ['Pencere yanındaki çift kişilik yatak', 'Taş duvarın yanındaki tek kişilik yatak', 'Aydınlatmalı niş ve çift kişilik yatak', 'Geniş aile odasında birden fazla yatak']],
-        'hamamli-tas-oda' => ['Hamamlı Taş Oda', 1, 0, 'hamamli', 'Taş duvarlı yatak alanı ve geleneksel hamam bölümü bulunan oda. Kişi kapasitesini rezervasyon öncesinde otelle teyit edebilirsiniz.', ['Hamamlı taş odanın yatak alanı', 'Taş duvarlı hamam bölümü']],
+        'hamamli-tas-oda' => ['Hamamlı Taş Oda', 1, 2, 'hamamli', 'Taş duvarlı yatak alanı ve geleneksel hamam bölümü bulunan çift kişilik oda.', ['Hamamlı taş odanın yatak alanı', 'Taş duvarlı hamam bölümü']],
     ];
 }
 

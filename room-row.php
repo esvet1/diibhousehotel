@@ -7,7 +7,7 @@ $diib_first = !empty($args['first']);
     <a class="rcard-link" href="<?php the_permalink(); ?>">
         <span class="rcard-photo"><?php echo diib_image(get_the_ID(), 'large', [
             'sizes' => '(min-width: 64rem) 24rem, (min-width: 42rem) 45vw, 86vw',
-            'alt' => '',
+            'alt' => get_the_title(),
             'loading' => $diib_first ? 'eager' : 'lazy',
             'fetchpriority' => $diib_first ? 'high' : 'auto',
         ]); ?></span>

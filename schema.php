@@ -7,14 +7,86 @@ defined('ABSPATH') || exit;
  * Kapatmak için: add_filter('diib_schema', '__return_false');
  */
 function diib_hotel_id() {
-    return home_url('/#hotel');
+    // Rank Math oteli "#organization" kimliğiyle basıyorsa odalar ona bağlansın.
+    return diib_rank_math_hotel() ? home_url('/#organization') : home_url('/#hotel');
 }
+
+function diib_rank_math_hotel() {
+    $titles = (array) get_option('rank-math-options-titles', []);
+    return defined('RANK_MATH_VERSION') && 'Hotel' === ($titles['local_business_type'] ?? '');
+}
+
+/** Google İşletme Profili / harita bağlantısı (Özelleştir > Otel ayarları). */
+function diib_maps_url() {
+    return esc_url_raw(get_theme_mod('diib_maps', 'https://maps.app.goo.gl/8xBhp51w8NHPWUgW9'));
+}
+
+function diib_checkin() {
+    return trim((string) get_theme_mod('diib_checkin', '14:00')) ?: '14:00';
+}
+
+function diib_checkout() {
+    return trim((string) get_theme_mod('diib_checkout', '11:00')) ?: '11:00';
+}
+
+function diib_room_count() {
+    $count = 0;
+    foreach (get_posts(['post_type' => 'diib_room', 'posts_per_page' => -1, 'fields' => 'ids']) as $room) {
+        $count += max(1, (int) get_post_meta($room, '_diib_inventory', true));
+    }
+    return $count;
+}
+
+/** Otelin bilinen, doğrulanmış özellikleri: yapısal veriye eklenir. */
+function diib_hotel_facts() {
+    $facts = [
+        'numberOfRooms' => diib_room_count() ?: null,
+        'hasMap' => diib_maps_url() ?: null,
+        'sameAs' => array_values(array_filter([diib_maps_url(), diib_instagram()])),
+        'image' => diib_asset('hero-konak.jpg'),
+        'amenityFeature' => [
+            ['@type' => 'LocationFeatureSpecification', 'name' => 'Kahvaltı', 'value' => false],
+            ['@type' => 'LocationFeatureSpecification', 'name' => 'Havalimanı servisi', 'value' => false],
+        ],
+    ];
+    foreach (['checkinTime' => diib_checkin(), 'checkoutTime' => diib_checkout()] as $key => $time) {
+        if (preg_match('/^\d{2}:\d{2}$/', $time)) {
+            $facts[$key] = $time . ':00';
+        }
+    }
+    return array_filter($facts);
+}
+
+/**
+ * Rank Math'in otel kaydını tamamlar: ülke kodu, oda sayısı, harita, olanaklar.
+ * Ana sayfada sayfaya eklenen "admin" yazarlı makale işaretlemesini kaldırır.
+ */
+add_filter('rank_math/json_ld', function ($data) {
+    foreach ($data as $key => &$entity) {
+        if (!is_array($entity)) {
+            continue;
+        }
+        if (isset($entity['address']['addressCountry'])) {
+            $entity['address']['addressCountry'] = 'TR';
+        }
+        $types = (array) ($entity['@type'] ?? []);
+        if (in_array('Hotel', $types, true)) {
+            $entity = array_merge($entity, diib_hotel_facts());
+            unset($entity['openingHours']);
+        }
+        if (is_front_page() && (array_intersect($types, ['Article', 'BlogPosting']) || (in_array('Person', $types, true) && false !== strpos((string) ($entity['@id'] ?? ''), '/author/')))) {
+            unset($data[$key]);
+        }
+    }
+    unset($entity);
+    return $data;
+}, 99);
 
 function diib_hotel_schema() {
     $schema = [
         '@type' => 'Hotel',
         '@id' => diib_hotel_id(),
-        'name' => 'Diib House',
+        'name' => 'Diib House Otel',
         'url' => home_url('/'),
         'telephone' => diib_phone(),
         'email' => diib_email(),
@@ -26,21 +98,8 @@ function diib_hotel_schema() {
             'postalCode' => '63200',
             'addressCountry' => 'TR',
         ],
-        'numberOfRooms' => 0,
     ];
-    $rooms = get_posts(['post_type' => 'diib_room', 'posts_per_page' => -1, 'fields' => 'ids']);
-    foreach ($rooms as $room) {
-        $schema['numberOfRooms'] += max(1, (int) get_post_meta($room, '_diib_inventory', true));
-    }
-    if (!$schema['numberOfRooms']) {
-        unset($schema['numberOfRooms']);
-    }
-    $image = (int) get_theme_mod('diib_hero_image');
-    $schema['image'] = $image ? wp_get_attachment_image_url($image, 'full') : diib_asset('courtyard.jpg');
-    if (diib_instagram()) {
-        $schema['sameAs'] = [diib_instagram()];
-    }
-    return $schema;
+    return array_merge($schema, diib_hotel_facts());
 }
 
 function diib_room_schema($id) {
@@ -77,9 +136,7 @@ add_action('wp_head', function () {
         return;
     }
     $graph = [];
-    $titles = (array) get_option('rank-math-options-titles', []);
-    $rank_math_hotel = defined('RANK_MATH_VERSION') && 'Hotel' === ($titles['local_business_type'] ?? '');
-    if (is_front_page() && !$rank_math_hotel) {
+    if (is_front_page() && !diib_rank_math_hotel()) {
         $graph[] = diib_hotel_schema();
     }
     if (is_singular('diib_room')) {
