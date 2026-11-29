@@ -65,6 +65,11 @@ add_action('wp_loaded', function () {
     if ($version !== get_option('diib_room_rewrite_revision')) {
         flush_rewrite_rules(false);
         update_option('diib_room_rewrite_revision', $version);
+        // Sunucunun PHP önbelleği eski tema kodunu tutmasın: sürüm değişince önbelleği temizle.
+        // style.css her istekte yeniden okunduğu için bu kontrol önbellekteki eski kodla da çalışır.
+        if (function_exists('opcache_reset')) {
+            @opcache_reset();
+        }
     }
     if (diib_is_demo() && !get_option('diib_catalog_revision') && !wp_installing()) {
         require get_theme_file_path('demo-catalog.php');
