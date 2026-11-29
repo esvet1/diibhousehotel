@@ -250,3 +250,34 @@ add_action('after_switch_theme', function () {
 });
 
 require get_theme_file_path('schema.php');
+
+/**
+ * Elementor uyumu (canlı sitede Elementor kurulu).
+ * 1) Ana sayfa her zaman temanın kendi şablonuyla çizilir; Elementor'un sayfa şablonu (tam genişlik/canvas) bunu ezmez.
+ * 2) Elementor ile kurulmamış sayfalarda Elementor'un genel kit stilleri (yazı tipi, başlık renkleri) uygulanmaz.
+ */
+add_filter('template_include', function ($template) {
+    if (is_front_page() && !is_home()) {
+        $own = get_theme_file_path('front-page.php');
+        if (file_exists($own)) {
+            return $own;
+        }
+    }
+    return $template;
+}, 999);
+
+function diib_is_elementor_page() {
+    if (is_front_page() || !is_singular()) {
+        return false;
+    }
+    return 'builder' === get_post_meta(get_queried_object_id(), '_elementor_edit_mode', true);
+}
+
+add_filter('body_class', function ($classes) {
+    if (diib_is_elementor_page()) {
+        return $classes;
+    }
+    return array_values(array_filter($classes, function ($class) {
+        return !preg_match('/^elementor-(kit-\d+|default|template-[\w-]+|page(-\d+)?)$/', $class);
+    }));
+}, 999);
