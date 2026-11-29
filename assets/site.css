@@ -75,7 +75,41 @@ main { overflow-x: clip; }
 .text-link { font: 600 1.05rem var(--display); letter-spacing: .02em; text-underline-offset: .3em; }
 
 /* Giriş: başlık ve oda kartları ilk ekranda */
-.intro { padding-block: 1.25rem 2.75rem; }
+.intro { padding-block: 2rem 2.75rem; scroll-margin-top: 4.5rem; }
+.rooms-title { font-size: clamp(1.9rem, 6vw, 2.6rem); text-transform: uppercase; margin-bottom: .6rem; }
+
+/* Hero: telefonda fotoğraf üstünde yazı, geniş ekranda yazı solda, fotoğraf sağda tabela çerçevesinde */
+.hero { position: relative; isolation: isolate; display: grid; min-height: min(78svh, 40rem); color: var(--sign-ink); background: var(--ink); overflow: hidden; }
+.hero-media, .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-media { z-index: -1; }
+.hero-media img { object-fit: cover; object-position: 50% 40%; animation: hero-drift 16s cubic-bezier(.2,.6,.2,1) both; }
+.hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(31,26,22,.92) 0%, rgba(31,26,22,.55) 45%, rgba(31,26,22,.05) 75%); }
+.hero-inner { align-self: end; padding-block: 2rem 2.25rem; }
+.hero-mark { width: 4.25rem; height: auto; margin-bottom: .9rem; }
+.hero .intro-place { color: #e8d3ae; }
+.hero h1 { max-width: 13ch; color: #fff8ec; text-shadow: 0 2px 18px rgba(31,26,22,.45); }
+.hero-lede { max-width: 34ch; margin: 0 0 1.4rem; font-size: 1.05rem; line-height: 1.5; color: #efe2cc; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.hero-go { background: var(--sign-ink); color: var(--sign); }
+.hero-go:hover { background: #fff8ec; }
+.button-ghost { background: transparent; color: var(--sign-ink); box-shadow: inset 0 0 0 1px rgba(245,231,207,.7); }
+.button-ghost:hover { background: rgba(245,231,207,.12); }
+@keyframes hero-drift { from { transform: scale(1.14) translateY(2%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-media img { animation: none; } }
+@media (min-width: 60rem) {
+    .hero { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; padding: 3.5rem max(var(--gutter), calc((100vw - 72rem) / 2)); background: var(--stone); color: var(--ink); }
+    .hero-inner { grid-column: 1; grid-row: 1; padding: 0; align-self: center; width: auto; margin: 0; }
+    .hero-media { position: relative; grid-column: 2; grid-row: 1; height: 36rem; border-radius: var(--radius); overflow: hidden; z-index: 0; box-shadow: 0 30px 60px -30px rgba(94,50,29,.55); }
+    .hero-media::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: var(--radius); box-shadow: inset 0 0 0 6px var(--sign), inset 0 0 0 7px var(--sign-ink); pointer-events: none; }
+    .hero-media::after { background: linear-gradient(to top, rgba(31,26,22,.25), transparent 40%); }
+    .hero .intro-place { color: var(--muted); }
+    .hero h1 { color: var(--ink); text-shadow: none; font-size: clamp(3.4rem, 5.6vw, 5.25rem); }
+    .hero-lede { color: var(--muted); font-size: 1.15rem; }
+    .hero-go { background: var(--sign); color: var(--sign-ink); }
+    .hero-go:hover { background: #4a2716; }
+    .button-ghost { color: var(--sign); box-shadow: inset 0 0 0 1px var(--sign); }
+    .button-ghost:hover { background: rgba(94,50,29,.07); }
+}
 .intro-place { margin: 0 0 .35rem; color: var(--muted); font: 600 .95rem var(--display); letter-spacing: .04em; }
 .intro h1 { max-width: 14ch; margin-bottom: .45em; }
 .section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; margin-bottom: .9rem; }
@@ -217,7 +251,6 @@ main { overflow-x: clip; }
     .site-menu ul { display: flex; gap: 1.75rem; }
     .site-menu a { font-size: 1.15rem; padding: 0; }
     .button.desktop-book { display: inline-flex; }
-    .intro { padding-top: 2.5rem; }
     .layout-carousel .rcard { flex-basis: calc(33.333% - .5rem); }
     .layout-grid .rcards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .room-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

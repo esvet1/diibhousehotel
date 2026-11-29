@@ -1,10 +1,23 @@
 <?php get_header(); ?>
-<section class="intro shell" aria-labelledby="room-heading">
-    <div data-intro>
+<section class="hero" aria-labelledby="hero-heading">
+    <picture class="hero-media">
+        <source type="image/webp" srcset="<?php echo esc_url(diib_asset('hero-konak.webp')); ?>">
+        <img src="<?php echo esc_url(diib_asset('hero-konak.jpg')); ?>" alt="<?php esc_attr_e('Diib House’un kemerli taş avlusu, akşam ışıklarıyla', 'diib-house'); ?>" width="704" height="1068" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="hero-inner shell" data-intro>
+        <img class="hero-mark" src="<?php echo esc_url(diib_asset('logo-mark@2x.png')); ?>" alt="" width="160" height="98">
         <p class="intro-place"><?php esc_html_e('Eyyübiye, Şanlıurfa · Balıklıgöl’e yürüme mesafesinde', 'diib-house'); ?></p>
-        <h1 id="room-heading"><?php echo esc_html(diib_hero_title()); ?></h1>
+        <h1 id="hero-heading"><?php echo esc_html(diib_hero_title()); ?></h1>
+        <p class="hero-lede"><?php esc_html_e('Tarihi taş konakta 11 oda. Tarihinizi ve kişi sayınızı yazın, resepsiyon WhatsApp’tan dönsün.', 'diib-house'); ?></p>
+        <div class="hero-actions">
+            <a class="button hero-go" href="#odalar"><?php esc_html_e('Odaları ve fiyatları gör', 'diib-house'); ?></a>
+            <?php diib_booking_link(esc_html__('Rezervasyon talebi', 'diib-house'), 'button button-ghost'); ?>
+        </div>
     </div>
-    <?php get_template_part('room-list', null, ['layout' => 'carousel', 'eager' => true]); ?>
+</section>
+<section class="intro shell" id="odalar" aria-labelledby="room-heading">
+    <h2 id="room-heading" class="rooms-title"><?php esc_html_e('Odalar', 'diib-house'); ?></h2>
+    <?php get_template_part('room-list', null, ['layout' => 'carousel', 'eager' => false]); ?>
 </section>
 <section class="story">
     <div class="shell story-inner">
