@@ -57,7 +57,7 @@
             <p class="room-note"><?php esc_html_e('Talebiniz WhatsApp üzerinden resepsiyona iletilir. Müsaitlik ve kesin fiyat resepsiyon tarafından teyit edilir.', 'diib-house'); ?></p>
             <section class="other-rooms" aria-labelledby="other-rooms">
                 <h2 id="other-rooms"><?php esc_html_e('Diğer odalar', 'diib-house'); ?></h2>
-                <?php get_template_part('room-list', null, ['exclude' => $diib_id, 'filter' => false]); ?>
+                <?php get_template_part('room-list', null, ['exclude' => $diib_id, 'filter' => false, 'layout' => 'carousel']); ?>
             </section>
         </div>
     </article>

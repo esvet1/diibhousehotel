@@ -164,7 +164,7 @@ add_action('customize_register', function ($customizer) {
     $customizer->add_section('diib_hotel', ['title' => __('Otel ayarları', 'diib-house')]);
     $text = [
         'diib_hero_title' => [__('Ana sayfa başlığı', 'diib-house'), 'text', 'sanitize_text_field'],
-        'diib_hero_text' => [__('Ana sayfa kısa tanıtım', 'diib-house'), 'textarea', 'sanitize_textarea_field'],
+        'diib_hero_text' => [__('Konak bölümü tanıtım metni', 'diib-house'), 'textarea', 'sanitize_textarea_field'],
         'diib_whatsapp' => [__('WhatsApp numarası (90 ile başlayan)', 'diib-house'), 'text', 'sanitize_text_field'],
         'diib_phone' => [__('Telefon', 'diib-house'), 'text', 'sanitize_text_field'],
         'diib_email' => [__('E-posta', 'diib-house'), 'email', 'sanitize_email'],
@@ -178,7 +178,7 @@ add_action('customize_register', function ($customizer) {
     $customizer->add_setting('diib_hero_image', ['sanitize_callback' => 'absint']);
     $customizer->add_control(new WP_Customize_Media_Control($customizer, 'diib_hero_image', [
         'section' => 'diib_hotel',
-        'label' => __('Ana sayfa fotoğrafı', 'diib-house'),
+        'label' => __('Konak bölümü fotoğrafı', 'diib-house'),
         'mime_type' => 'image',
     ]));
 });

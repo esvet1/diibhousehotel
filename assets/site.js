@@ -20,24 +20,58 @@
         });
     }
 
-    /* Kişi sayısına göre oda süzgeci. Kapasitesi bilinmeyen oda yalnız "Tüm odalar"da görünür. */
+    /* Oda kartları: kişi süzgeci ve yana kaydırılan kartlar için noktalar.
+       Kapasitesi bilinmeyen oda yalnız "Tüm odalar"da görünür. */
     document.querySelectorAll('[data-room-list]').forEach((list) => {
         const buttons = list.querySelectorAll('[data-guests]');
-        const rows = list.querySelectorAll('.room-row');
+        const cards = [...list.querySelectorAll('.rcard')];
         const empty = list.querySelector('.room-empty');
+        const track = list.querySelector('[data-carousel]');
+        const dots = list.querySelector('[data-dots]');
+        const visible = () => cards.filter((card) => !card.hidden);
+        const step = () => {
+            const shown = visible();
+            return shown.length > 1 ? shown[1].offsetLeft - shown[0].offsetLeft : track.clientWidth;
+        };
+        const current = () => Math.round(track.scrollLeft / step());
+        const renderDots = () => {
+            if (!track || !dots) return;
+            const shown = visible();
+            const pages = Math.max(1, shown.length - Math.round(track.clientWidth / step()) + 1);
+            dots.innerHTML = '';
+            if (pages < 2) return;
+            for (let i = 0; i < pages; i += 1) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.tabIndex = -1;
+                dot.addEventListener('click', () => track.scrollTo({ left: i * step(), behavior: reduceMotion ? 'auto' : 'smooth' }));
+                dots.append(dot);
+            }
+            markDot();
+        };
+        const markDot = () => {
+            if (!dots) return;
+            const index = Math.min(current(), dots.children.length - 1);
+            [...dots.children].forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
+        };
         buttons.forEach((button) => button.addEventListener('click', () => {
             const guests = Number(button.dataset.guests);
             buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-            let shown = 0;
-            rows.forEach((row) => {
-                const capacity = Number(row.dataset.capacity);
-                const visible = guests === 0 || capacity >= guests;
-                row.hidden = !visible;
-                shown += visible ? 1 : 0;
-            });
-            if (empty) empty.hidden = shown > 0;
+            cards.forEach((card) => { card.hidden = guests !== 0 && Number(card.dataset.capacity) < guests; });
+            if (empty) empty.hidden = visible().length > 0;
             list.dataset.guests = String(guests);
+            if (track) { track.scrollLeft = 0; renderDots(); }
         }));
+        if (track) {
+            track.addEventListener('scroll', markDot, { passive: true });
+            track.addEventListener('keydown', (event) => {
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                event.preventDefault();
+                track.scrollBy({ left: (event.key === 'ArrowRight' ? 1 : -1) * step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+            });
+            window.addEventListener('resize', renderDots);
+            renderDots();
+        }
     });
 
     /* Galeri: telefonun kendi yana kaydırması, düğmeler ve ok tuşları */
