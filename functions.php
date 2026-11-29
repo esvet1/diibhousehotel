@@ -8,7 +8,8 @@ function diib_setup() {
     add_theme_support('automatic-feed-links');
     add_theme_support('responsive-embeds');
     add_theme_support('html5', ['caption', 'gallery', 'search-form', 'style', 'script']);
-    register_nav_menu('primary', __('Ana menü', 'diib-house'));
+    // Eski temalardan otomatik taşınan menüler kullanılmasın diye yeni bir menü yeri.
+    register_nav_menu('diib-main', __('Diib House ana menü', 'diib-house'));
 }
 add_action('after_setup_theme', 'diib_setup');
 
@@ -176,6 +177,11 @@ function diib_page_url(...$slugs) {
 
 function diib_house_url() {
     return diib_page_url('konak', 'hakkimizda');
+}
+
+function diib_house_label() {
+    // Demodaki gibi her zaman "Konak"; canlıda Hakkımızda sayfasına gider.
+    return __('Konak', 'diib-house');
 }
 
 function diib_contact_url() {

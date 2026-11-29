@@ -13,11 +13,11 @@
         <a class="brand" href="<?php echo esc_url(home_url('/')); ?>">DIIB HOUSE<span>ŞANLIURFA</span></a>
         <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" data-menu-toggle><?php esc_html_e('Menü', 'diib-house'); ?></button>
         <nav class="site-menu" id="site-menu" aria-label="<?php esc_attr_e('Ana menü', 'diib-house'); ?>">
-            <?php if (has_nav_menu('primary')) : ?>
-                <?php wp_nav_menu(['theme_location' => 'primary', 'container' => false, 'depth' => 1]); ?>
+            <?php if (has_nav_menu('diib-main')) : ?>
+                <?php wp_nav_menu(['theme_location' => 'diib-main', 'container' => false, 'depth' => 1]); ?>
             <?php else : ?>
                 <a href="<?php echo esc_url(diib_rooms_url()); ?>"><?php esc_html_e('Odalar', 'diib-house'); ?></a>
-                <?php if (diib_house_url()) : ?><a href="<?php echo esc_url(diib_house_url()); ?>"><?php esc_html_e('Konak', 'diib-house'); ?></a><?php endif; ?>
+                <?php if (diib_house_url()) : ?><a href="<?php echo esc_url(diib_house_url()); ?>"><?php echo esc_html(diib_house_label()); ?></a><?php endif; ?>
                 <?php if (diib_guide_url()) : ?>
                     <a href="<?php echo esc_url(diib_guide_url()); ?>"><?php esc_html_e('Şanlıurfa rehberi', 'diib-house'); ?></a>
                 <?php endif; ?>
