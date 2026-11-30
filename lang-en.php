@@ -29,7 +29,7 @@ function diib_en_strings() {
         'Dil' => 'Language',
 
         // Ana sayfa
-        'Diib House’un kemerli taş avlusu, akşam ışıklarıyla' => 'The arched stone courtyard of Diib House in the evening light',
+        'Diib House’un taş avlusu ve merdivenleri, yıldızlı bir gecede' => 'The stone courtyard and stairs of Diib House on a starry night',
         'Eyyübiye, Şanlıurfa · Butik otel' => 'Eyyübiye, Şanlıurfa · Boutique hotel',
         'Şanlıurfa’da tarihi taş konak otel' => 'Historic stone mansion hotel in Şanlıurfa',
         'Urfa’nın kalbinde, tarihin içinde: Balıklıgöl’e yürüme mesafesinde, 175 yıllık konakta 11 oda.' => 'In the heart of Urfa, inside history: 11 rooms in a 175-year-old mansion, a short walk from Balıklıgöl.',

@@ -2,7 +2,7 @@
 <section class="hero" aria-labelledby="hero-heading">
     <picture class="hero-media">
         <source type="image/webp" srcset="<?php echo esc_url(diib_asset('hero-konak.webp')); ?>">
-        <img src="<?php echo esc_url(diib_asset('hero-konak.jpg')); ?>" alt="<?php esc_attr_e('Diib House’un kemerli taş avlusu, akşam ışıklarıyla', 'diib-house'); ?>" width="704" height="1068" fetchpriority="high" decoding="async">
+        <img src="<?php echo esc_url(diib_asset('hero-konak.jpg')); ?>" alt="<?php esc_attr_e('Diib House’un taş avlusu ve merdivenleri, yıldızlı bir gecede', 'diib-house'); ?>" width="704" height="1068" fetchpriority="high" decoding="async">
     </picture>
     <div class="hero-inner shell" data-intro>
         <img class="hero-mark" src="<?php echo esc_url(diib_asset('logo-mark.webp')); ?>" srcset="<?php echo esc_url(diib_asset('logo-mark.webp')); ?> 160w, <?php echo esc_url(diib_asset('logo-mark@2x.webp')); ?> 320w" sizes="68px" alt="" width="160" height="98" decoding="async">
