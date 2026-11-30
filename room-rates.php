@@ -142,5 +142,35 @@ add_action('admin_notices', function () {
     if ($next) {
         $text .= ' ' . sprintf(__('Sonraki güncelleme: %s.', 'diib-house'), wp_date('j F H:i', $next));
     }
-    echo '<div class="notice notice-info"><p>' . esc_html($text) . '</p></div>';
+    $button = '';
+    if (current_user_can('edit_posts')) {
+        $button = '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" style="display:inline;margin-left:.5em">'
+            . '<input type="hidden" name="action" value="diib_hms_refresh">'
+            . wp_nonce_field('diib_hms_refresh', '_wpnonce', true, false)
+            . '<button type="submit" class="button button-small">' . esc_html__('Fiyatları şimdi güncelle', 'diib-house') . '</button></form>';
+    }
+    echo '<div class="notice notice-info"><p>' . esc_html($text) . $button . '</p></div>';
+    $done = isset($_GET['diib_rates']) ? sanitize_key(wp_unslash($_GET['diib_rates'])) : '';
+    if ('ok' === $done) {
+        echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Fiyatlar HMS’ten yeniden alındı.', 'diib-house') . '</p></div>';
+    } elseif ('wait' === $done) {
+        echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html__('Fiyatlar az önce güncellendi; bir dakika sonra yeniden deneyin.', 'diib-house') . '</p></div>';
+    }
+});
+
+/** Panelden elle güncelleme. HMS'i yormamak için dakikada en fazla bir kez. */
+add_action('admin_post_diib_hms_refresh', function () {
+    if (!current_user_can('edit_posts')) {
+        wp_die(esc_html__('Bu işlem için yetkiniz yok.', 'diib-house'), 403);
+    }
+    check_admin_referer('diib_hms_refresh');
+    $run = get_option('diib_hms_rates_last_run');
+    $result = 'wait';
+    if (!get_transient('diib_hms_manual_lock') && (empty($run['time']) || time() - (int) $run['time'] >= MINUTE_IN_SECONDS)) {
+        set_transient('diib_hms_manual_lock', 1, MINUTE_IN_SECONDS);
+        diib_hms_refresh_rates();
+        $result = 'ok';
+    }
+    wp_safe_redirect(add_query_arg('diib_rates', $result, admin_url('edit.php?post_type=diib_room')));
+    exit;
 });
