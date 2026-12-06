@@ -21,6 +21,7 @@
                 <?php if (diib_guide_url()) : ?>
                     <a href="<?php echo esc_url(diib_guide_url()); ?>"><?php esc_html_e('Şanlıurfa rehberi', 'diib-house'); ?></a>
                 <?php endif; ?>
+                <?php if (function_exists('diib_faq_url') && diib_faq_url()) : ?><a href="<?php echo esc_url(diib_faq_url()); ?>"><?php esc_html_e('SSS', 'diib-house'); ?></a><?php endif; ?>
                 <a href="<?php echo esc_url(diib_contact_url()); ?>"><?php esc_html_e('İletişim', 'diib-house'); ?></a>
             <?php endif; ?>
             <?php diib_language_link(); ?>

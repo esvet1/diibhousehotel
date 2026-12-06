@@ -73,6 +73,7 @@ function diib_en_strings() {
         'Odada' => 'In the room',
         'Talebiniz WhatsApp üzerinden resepsiyona iletilir. Müsaitlik ve kesin fiyat resepsiyon tarafından teyit edilir.' => 'Your request goes to reception on WhatsApp. Reception confirms availability and the final price.',
         'Misafirlerimiz ne diyor?' => 'What our guests say',
+        'SSS' => 'FAQ',
         'Diğer odalar' => 'Other rooms',
 
         // Rezervasyon formu
