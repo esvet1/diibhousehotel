@@ -123,8 +123,9 @@ function diib_tr_resolve_links($content) {
 function diib_tr_import($default) {
     $cat = (int) get_option('default_category');
     $created = [];
-    foreach (diib_tr_guides() as $item) {
-        $existing = get_page_by_path($item['slug'], OBJECT, 'post');
+    foreach (array_merge(diib_tr_guides(), diib_tr_guides_2()) as $item) {
+        $type = $item['type'] ?? 'post';
+        $existing = get_page_by_path($item['slug'], OBJECT, $type);
         if ($existing) {
             $rev = (int) ($item['rev'] ?? 1);
             if ($rev > (int) get_post_meta($existing->ID, '_diib_guide_rev', true) && $rev > 1) {
@@ -135,13 +136,13 @@ function diib_tr_import($default) {
             continue;
         }
         $id = wp_insert_post(wp_slash([
-            'post_type' => 'post',
+            'post_type' => $type,
             'post_status' => 'publish',
             'post_title' => $item['title'],
             'post_name' => $item['slug'],
             'post_content' => $item['content'],
             'post_excerpt' => $item['excerpt'],
-            'post_category' => $cat ? [$cat] : [],
+            'post_category' => 'post' === $type && $cat ? [$cat] : [],
         ]), true);
         if (is_wp_error($id)) {
             continue;

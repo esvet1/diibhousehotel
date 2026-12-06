@@ -266,3 +266,7 @@ main { overflow-x: clip; }
 
 /* Dil bağlantısı (TR / EN) */
 .lang-link { font-weight: 700; letter-spacing: .06em; }
+.room-prices{list-style:none;padding:0;margin:1.25rem 0}
+.room-prices li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem;padding:.75rem 0;border-bottom:1px solid rgba(0,0,0,.12)}
+.room-prices .room-facts{opacity:.75;font-size:.9em}
+.room-prices .price{margin-left:auto}
