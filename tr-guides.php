@@ -24,7 +24,11 @@ function diib_tr_guides() {
                 ]],
                 ['p', "Havalimanı servisimiz yok, ancak ".$wa." ya da telefonla sorarsanız transfer için fiyat bilgisi verebiliriz."],
                 ['h2', 'Şanlıurfa Otogarı’ndan'],
-                ['p', 'Şanlıurfa Şehirlerarası Otobüs Terminali, şehrin kuzeyinde, Karaköprü’de. Tarihi merkeze yaklaşık 6 km uzaklıkta. Otogardan otelimize gelmenin en kolay yolu taksi. Yolculuk kısa sürer ve sizi Balıklıgöl çevresine kadar getirir.'],
+                ['p', 'Şanlıurfa Şehirlerarası Otobüs Terminali, şehrin kuzeyinde, Karaköprü’de; tarihi merkeze yaklaşık 6 km uzaklıkta.'],
+                ['ul', [
+                    '<strong>Taksi:</strong> Şoföre otelimizin adresini göstermeniz yeterli. Ücret yaklaşık 300 TL civarında. İsterseniz bizi arayın, gelişiniz ya da dönüşünüz için taksinizi biz ayarlayalım.',
+                    '<strong>Otobüs:</strong> Otogardan şehir merkezine giden belediye otobüsleriyle Toplama Merkezi’ne gelin, burada 63 numaralı otobüse aktarma yapın. Yıldız Meydanı durağında inip yaklaşık 100 metre yürüyerek otelimize ulaşırsınız.',
+                ]],
                 ['h2', 'Kendi aracınızla'],
                 ['ul', [
                     'Navigasyona “Diib House Otel” yazmanız yeterli; Google Haritalar sizi doğrudan getirir.',
@@ -35,7 +39,7 @@ function diib_tr_guides() {
                 ['ul', [
                     'Şoföre “Balıklıgöl, Yusufpaşa Mahallesi, Diib House Otel” demeniz yeterli.',
                     'Dar sokaklarda araç kapıya kadar giremeyebilir. Bizi ararsanız sizi bilinen bir noktada karşılayalım.',
-                    'Uçuş ya da otobüs dönüşünüz için taksiyi önceden ayarlamak isterseniz resepsiyonumuz yardımcı olur.',
+                    'Geliş ya da dönüş için taksinizi önceden ayarlamak isterseniz bizi aramanız yeterli.',
                 ]],
                 ['p', 'Giriş saatimiz 14:00, çıkış saatimiz 11:00. Erken geliyorsanız valizlerinizi bırakıp Balıklıgöl’ü gezmeye başlayabilirsiniz. Odalarımızı ve başlangıç fiyatlarını <a href="{{tr:rooms}}">odalar sayfamızda</a> görebilirsiniz.'],
             ])],

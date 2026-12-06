@@ -243,7 +243,11 @@ function diib_en_catalog() {
                 ]],
                 ['p', 'We do not run an airport shuttle, but message us on <a href="https://wa.me/905052296263">WhatsApp</a> or call and we can give you a price for a transfer.'],
                 ['h2', 'From the intercity bus station'],
-                ['p', 'Şanlıurfa intercity bus terminal is in the north of the city, in Karaköprü, about 6 km from the historic centre. A taxi is the easiest option; it is a short ride to the Balıklıgöl area.'],
+                ['p', 'Şanlıurfa intercity bus terminal is in the north of the city, in Karaköprü, about 6 km from the historic centre.'],
+                ['ul', [
+                    '<strong>Taxi:</strong> show the driver our address; the fare is around 300 TL. Or call us and we will arrange a taxi for your arrival or departure.',
+                    '<strong>Bus:</strong> take a city bus from the bus station to the Toplama Merkezi (transfer centre), change to bus 63, get off at the Yıldız Meydanı stop and walk about 100 metres to our hotel.',
+                ]],
                 ['h2', 'By car'],
                 ['ul', [
                     'Type “Diib House Otel” into your navigation app; Google Maps brings you straight to us.',
@@ -254,7 +258,7 @@ function diib_en_catalog() {
                 ['ul', [
                     'Tell the driver “Balıklıgöl, Yusufpaşa Mahallesi, Diib House Otel”.',
                     'Cars cannot always reach the door in the narrow streets. Call us and we will meet you at a known point nearby.',
-                    'Reception can help you book a taxi for your flight or bus home.',
+                    'Call us and we will arrange a taxi for your arrival or departure.',
                 ]],
                 ['p', 'Check-in is from 14:00 and check-out by 11:00. If you arrive early, leave your bags with us and start exploring Balıklıgöl. <a href="{{rooms}}">See our rooms and starting prices</a>.'],
             ])],
