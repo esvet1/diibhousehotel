@@ -19,6 +19,7 @@
     <h2 id="room-heading" class="rooms-title"><?php esc_html_e('Odalar', 'diib-house'); ?></h2>
     <?php get_template_part('room-list', null, ['layout' => 'carousel', 'eager' => false]); ?>
 </section>
+<?php diib_reviews_section('shell'); ?>
 <section class="story">
     <div class="shell story-inner">
         <?php

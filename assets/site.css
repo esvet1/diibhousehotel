@@ -270,3 +270,5 @@ main { overflow-x: clip; }
 .room-prices li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem;padding:.75rem 0;border-bottom:1px solid rgba(0,0,0,.12)}
 .room-prices .room-facts{opacity:.75;font-size:.9em}
 .room-prices .price{margin-left:auto}
+.reviews-section{margin-block:clamp(2.5rem,6vw,4.5rem)}
+.reviews-section h2{margin-bottom:1rem}

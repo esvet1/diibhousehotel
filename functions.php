@@ -534,3 +534,16 @@ add_action('wp_head', function () {
         printf('<meta property="og:image" content="%s"><meta property="og:image:width" content="%d"><meta property="og:image:height" content="%d">' . "\n", esc_url($item['url']), $item['width'], $item['height']);
     }
 }, 5);
+
+/** Google yorumları (Trustindex eklentisi kuruluysa). */
+function diib_reviews_section($class = '') {
+    if (!shortcode_exists('trustindex')) {
+        return;
+    }
+    $html = do_shortcode('[trustindex no-registration=google]');
+    if ('' === trim($html)) {
+        return;
+    }
+    printf('<section class="reviews-section %s" aria-labelledby="reviews-heading"><h2 id="reviews-heading">%s</h2>%s</section>',
+        esc_attr($class), esc_html__('Misafirlerimiz ne diyor?', 'diib-house'), $html);
+}
