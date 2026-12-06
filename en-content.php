@@ -8,7 +8,7 @@ defined('ABSPATH') || exit;
  */
 
 /** Katalog değişince artırılır; aktarım yeniden çalışır ve yalnızca eksik çevirileri ekler. */
-const DIIB_EN_CATALOG_VERSION = 2;
+const DIIB_EN_CATALOG_VERSION = 3;
 
 function diib_en_blocks(array $parts) {
     $out = [];
@@ -228,6 +228,86 @@ function diib_en_catalog() {
                 ['h2', 'Where to stay'],
                 ['p', "Diib House is a 175-year-old stone mansion about a five-minute walk from Balıklıgöl, a good base for day trips to Harran and Göbeklitepe. <a href=\"{{rooms}}\">See our rooms</a>, or browse our $guide."],
             ])],
+        ['type' => 'post', 'source' => 'sanliurfa-havalimani-ve-otogardan-otele-ulasim', 'slug' => 'getting-to-diib-house-from-sanliurfa-airport-and-bus-station', 'title' => 'Getting to Our Hotel from Şanlıurfa Airport and Bus Station',
+            'excerpt' => 'How to get from Şanlıurfa GAP Airport and the intercity bus station to Diib House near Balıklıgöl: Havaş shuttle, taxi and car.',
+            'seo_title' => 'Şanlıurfa Airport and Bus Station to Balıklıgöl | Diib House Hotel',
+            'seo_desc' => 'How to get from Şanlıurfa GAP Airport and the bus station to our hotel near Balıklıgöl by Havaş shuttle, taxi or car, with distances and practical tips.',
+            'content' => diib_en_blocks([
+                ['p', 'Diib House is in the historic centre of Şanlıurfa, within walking distance of Balıklıgöl. Here are the easiest ways to reach us if you arrive by plane or bus.'],
+                ['h2', 'From GAP Airport'],
+                ['p', 'Şanlıurfa GAP Airport is towards Karaköprü, about 35 km from the city centre. By car the drive usually takes 30–40 minutes.'],
+                ['ul', [
+                    '<strong>Havaş shuttle:</strong> shuttles run to the city centre in line with domestic arrivals and stop at points such as the Abide area and the bus station junction. The ride takes around 45 minutes. From Abide it is a short taxi ride to our hotel. Check current times and fares with Havaş.',
+                    '<strong>Taxi:</strong> taxis wait outside arrivals and are the easiest way to come straight to us. Ask the fare before you get in or ask for the meter.',
+                    '<strong>Rental car:</strong> rental companies are at the airport; handy if you plan day trips to Göbeklitepe and Harran.',
+                ]],
+                ['p', 'We do not run an airport shuttle, but message us on <a href="https://wa.me/905052296263">WhatsApp</a> or call and we can give you a price for a transfer.'],
+                ['h2', 'From the intercity bus station'],
+                ['p', 'Şanlıurfa intercity bus terminal is in the north of the city, in Karaköprü, about 6 km from the historic centre. A taxi is the easiest option; it is a short ride to the Balıklıgöl area.'],
+                ['h2', 'By car'],
+                ['ul', [
+                    'Type “Diib House Otel” into your navigation app; Google Maps brings you straight to us.',
+                    'We are in the narrow streets of the old town. There is street parking, and on busy days you can use the car park nearby.',
+                    'Drop your bags near the door first, then park; it makes arrival easier.',
+                ]],
+                ['h2', 'Taxi tips'],
+                ['ul', [
+                    'Tell the driver “Balıklıgöl, Yusufpaşa Mahallesi, Diib House Otel”.',
+                    'Cars cannot always reach the door in the narrow streets. Call us and we will meet you at a known point nearby.',
+                    'Reception can help you book a taxi for your flight or bus home.',
+                ]],
+                ['p', 'Check-in is from 14:00 and check-out by 11:00. If you arrive early, leave your bags with us and start exploring Balıklıgöl. <a href="{{rooms}}">See our rooms and starting prices</a>.'],
+            ])],
+        ['type' => 'post', 'source' => 'urfa-sira-gecesi-rehberi', 'slug' => 'urfa-sira-night-guide', 'title' => 'A Guide to Urfa’s Sıra Night (Sıra Gecesi)',
+            'excerpt' => 'What Şanlıurfa’s sıra night of music, conversation and hospitality is, how to join one and what to keep in mind.',
+            'seo_title' => 'Urfa Sıra Night (Sıra Gecesi): What It Is and How to Go | Diib House Hotel',
+            'seo_desc' => 'What is a sıra night in Şanlıurfa? Booking tips, dinner or no-dinner options, our recommended partner and where to stay afterwards.',
+            'content' => diib_en_blocks([
+                ['p', 'Leaving Şanlıurfa without going to a sıra night is like seeing only half the city. Many of our guests spend the day at Balıklıgöl and Göbeklitepe and end the evening at a sıra gecesi.'],
+                ['h2', 'What is a sıra night?'],
+                ['p', 'Sıra gecesi is Urfa’s centuries-old tradition of music, conversation and poetry. Groups of friends used to meet each week at a different member’s home, taking turns (sıra), which gave the gathering its name. Folk songs are sung, stories are told, food and drink are served generously, and traditional games are part of the night.'],
+                ['p', 'Today’s sıra nights for visitors bring together live music, regional food and Urfa hospitality. You will often see çiğ köfte being kneaded at the table, şıllık dessert and bitter mırra coffee.'],
+                ['h2', 'How to join one'],
+                ['ul', [
+                    '<strong>Book ahead.</strong> Weekends, holidays and the busy season fill up quickly.',
+                    '<strong>With or without dinner?</strong> Many venues offer both; choose the dinner option if you want to eat there.',
+                    '<strong>Confirm the time.</strong> Programmes usually start around dinner time and run late.',
+                    '<strong>Families:</strong> mention children when you book.',
+                ]],
+                ['h2', 'Our sıra night partner'],
+                ['p', 'We recommend our partner <a href="https://siragecesievi.com">Sıra Gecesi Evi</a>. Contact them directly for programme, menu and prices, or ask our reception during your stay and we will gladly help you book.'],
+                ['h2', 'After the night'],
+                ['p', 'Sıra nights finish late, so staying in the historic centre within walking distance of Balıklıgöl makes the way back easy. Diib House is a 175-year-old stone mansion; our rooms have air conditioning and a private bathroom and no TV, so a quiet sleep awaits. <a href="{{rooms}}">See our rooms</a> or message us your dates on <a href="https://wa.me/905052296263">WhatsApp</a>.'],
+                ['p', 'For your days: <a href="{{post:sanliurfa-2-day-itinerary}}">Şanlıurfa in two days</a> and <a href="{{post:what-to-eat-in-sanliurfa}}">what to eat in Şanlıurfa</a>.'],
+            ])],
+        ['type' => 'post', 'source' => 'urfada-kahvalti-nerede-yapilir', 'slug' => 'breakfast-in-urfa', 'title' => 'Breakfast in Urfa: What to Eat and Where',
+            'excerpt' => 'From liver kebab to eggs with isot: what an Urfa breakfast looks like and where to have one near Balıklıgöl.',
+            'seo_title' => 'Breakfast in Urfa: What to Eat and Where | Diib House Hotel',
+            'seo_desc' => 'What to eat for breakfast in Şanlıurfa: morning liver kebab, eggs with isot pepper, mırra coffee, and tips for breakfast near Balıklıgöl.',
+            'content' => diib_en_blocks([
+                ['p', 'We do not serve breakfast at Diib House, and that is on purpose. In Urfa, breakfast happens in the bazaar and at the liver grills; spending the morning in a hotel dining room would mean missing one of the city’s best experiences. The breakfast places in the old town are affordable and within walking distance of our hotel.'],
+                ['h2', 'What to eat'],
+                ['ul', [
+                    '<strong>Liver kebab:</strong> in Urfa, liver is a morning dish. Skewers grilled over charcoal come with flatbread, isot, parsley and onion. Liver grills open early.',
+                    '<strong>Eggs with isot and menemen:</strong> isot, Urfa’s own dried pepper, gives fried eggs and menemen a smoky, gentle heat.',
+                    '<strong>A classic breakfast plate:</strong> cheese, olives, tomatoes, cucumber, honey and butter with fresh bread or lavash.',
+                    '<strong>Tea and mırra:</strong> after breakfast, have tea in a historic caravanserai courtyard, or a tiny cup of strong, bitter mırra.',
+                ]],
+                ['h2', 'Where to go'],
+                ['p', 'Areas within walking distance of our hotel:'],
+                ['ul', [
+                    '<strong>Around Balıklıgöl:</strong> breakfast salons and liver grills are concentrated here, and you can stroll around the lake while it is still quiet.',
+                    '<strong>The historic bazaars and Gümrük Hanı:</strong> small places where the bazaar traders have breakfast, and tea or mırra in the han courtyard.',
+                ]],
+                ['p', 'Ask our reception for our current favourites; we will point you to places nearby when you check in.'],
+                ['h2', 'Tips'],
+                ['ul', [
+                    'Isot is spicy; if you are not used to heat, ask for it mild (“az acılı”).',
+                    'Liver grills get busy in the morning, so going a little early saves waiting.',
+                    'Prices vary; if there is no menu with prices, it is a good habit to ask before ordering.',
+                ]],
+                ['p', 'For the rest of Urfa’s cuisine see <a href="{{post:what-to-eat-in-sanliurfa}}">what to eat in Şanlıurfa</a>, and plan your days with our <a href="{{post:sanliurfa-2-day-itinerary}}">two-day itinerary</a>. <a href="{{rooms}}">See our rooms</a>.'],
+            ])],
     ];
 }
 
@@ -277,6 +357,7 @@ function diib_en_import() {
             pll_set_term_language($term->term_id, $default);
         }
     }
+    diib_tr_import($default);
 
     // İngilizce kategori: "Guide" (Türkçe varsayılan kategoriye bağlı).
     $tr_cat = (int) get_option('default_category');

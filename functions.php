@@ -63,6 +63,7 @@ add_action('init', 'diib_register_rooms');
 
 require get_theme_file_path('lang-en.php');
 require get_theme_file_path('en-content.php');
+require get_theme_file_path('tr-guides.php');
 require get_theme_file_path('room-details.php');
 require get_theme_file_path('room-rates.php');
 require get_theme_file_path('room-import.php');
