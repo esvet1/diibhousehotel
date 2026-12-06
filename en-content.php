@@ -8,7 +8,7 @@ defined('ABSPATH') || exit;
  */
 
 /** Katalog değişince artırılır; aktarım yeniden çalışır ve yalnızca eksik çevirileri ekler. */
-const DIIB_EN_CATALOG_VERSION = 3;
+const DIIB_EN_CATALOG_VERSION = 4;
 
 function diib_en_blocks(array $parts) {
     $out = [];
@@ -284,10 +284,10 @@ function diib_en_catalog() {
                 ['p', 'Sıra nights finish late, so staying in the historic centre within walking distance of Balıklıgöl makes the way back easy. Diib House is a 175-year-old stone mansion; our rooms have air conditioning and a private bathroom and no TV, so a quiet sleep awaits. <a href="{{rooms}}">See our rooms</a> or message us your dates on <a href="https://wa.me/905052296263">WhatsApp</a>.'],
                 ['p', 'For your days: <a href="{{post:sanliurfa-2-day-itinerary}}">Şanlıurfa in two days</a> and <a href="{{post:what-to-eat-in-sanliurfa}}">what to eat in Şanlıurfa</a>.'],
             ])],
-        ['type' => 'post', 'source' => 'urfada-kahvalti-nerede-yapilir', 'slug' => 'breakfast-in-urfa', 'title' => 'Breakfast in Urfa: What to Eat and Where',
+        ['type' => 'post', 'source' => 'urfada-kahvalti-nerede-yapilir', 'slug' => 'breakfast-in-urfa', 'rev' => 2, 'title' => 'Breakfast in Urfa: What to Eat and Where',
             'excerpt' => 'From liver kebab to eggs with isot: what an Urfa breakfast looks like and where to have one near Balıklıgöl.',
             'seo_title' => 'Breakfast in Urfa: What to Eat and Where | Diib House Hotel',
-            'seo_desc' => 'What to eat for breakfast in Şanlıurfa: morning liver kebab, eggs with isot pepper, mırra coffee, and tips for breakfast near Balıklıgöl.',
+            'seo_desc' => 'Where to have breakfast in Şanlıurfa: Zahter, Köprübaşı, Gümrük Hanı and Cevahir Han, plus morning liver kebab, tirit and street food.',
             'content' => diib_en_blocks([
                 ['p', 'We do not serve breakfast at Diib House, and that is on purpose. In Urfa, breakfast happens in the bazaar and at the liver grills; spending the morning in a hotel dining room would mean missing one of the city’s best experiences. The breakfast places in the old town are affordable and within walking distance of our hotel.'],
                 ['h2', 'What to eat'],
@@ -297,13 +297,21 @@ function diib_en_catalog() {
                     '<strong>A classic breakfast plate:</strong> cheese, olives, tomatoes, cucumber, honey and butter with fresh bread or lavash.',
                     '<strong>Tea and mırra:</strong> after breakfast, have tea in a historic caravanserai courtyard, or a tiny cup of strong, bitter mırra.',
                 ]],
-                ['h2', 'Where to go'],
-                ['p', 'Areas within walking distance of our hotel:'],
+                ['h2', 'Where to have breakfast: our picks'],
+                ['p', '<strong>Local tradesmen’s breakfast:</strong> simple, no-frills but spotless places where locals eat before work. There is hardly a menu; just say how many of you there are and breakfast arrives.'],
                 ['ul', [
-                    '<strong>Around Balıklıgöl:</strong> breakfast salons and liver grills are concentrated here, and you can stroll around the lake while it is still quiet.',
-                    '<strong>The historic bazaars and Gümrük Hanı:</strong> small places where the bazaar traders have breakfast, and tea or mırra in the han courtyard.',
+                    '<a href="https://www.google.com/maps/search/?api=1&query=Zahter%20Kahvalt%C4%B1%20Salonu%20%C5%9Eanl%C4%B1urfa&query_place_id=ChIJv6GSmbtxNBURLi7a9Z0dAXc">Zahter Kahvaltı Salonu</a> (Kamberiye, Atatürk Bulvarı)',
+                    '<a href="https://www.google.com/maps/search/?api=1&query=K%C3%B6pr%C3%BCba%C5%9F%C4%B1%20Kahvalt%C4%B1%20Salonu%20%C5%9Eanl%C4%B1urfa&query_place_id=ChIJn4dpnLtxNBURIYC1OVAxRSA">Köprübaşı Kahvaltı Salonu</a> (Kamberiye, Melik Cabbar Caddesi)',
                 ]],
-                ['p', 'Ask our reception for our current favourites; we will point you to places nearby when you check in.'],
+                ['p', '<strong>Breakfast in a historic building:</strong> <a href="https://www.google.com/maps/search/?api=1&query=G%C3%BCmr%C3%BCk%20Han%C4%B1%20%C5%9Eanl%C4%B1urfa&query_place_id=ChIJe7sqUZdxNBURKDfNkt0rQJA">Gümrük Hanı</a>, an Ottoman-era caravanserai. Have breakfast in the courtyard, then tea, mırra or menengiç coffee, and start exploring the bazaars from here.'],
+                ['p', '<strong>A more upscale breakfast:</strong> <a href="https://www.google.com/maps/search/?api=1&query=Cevahir%20Han%20%C5%9Eanl%C4%B1urfa&query_place_id=ChIJUdY6IaNxNBURWqVqrMHVDMo">Cevahir Han</a>, a historic inn near the Archaeology Museum with a larger, more refined spread.'],
+                ['h2', 'Instead of breakfast'],
+                ['ul', [
+                    '<strong>Liver:</strong> start the day with liver kebab at Haşimiye Square by Balıklıgöl.',
+                    '<strong>Street food:</strong> try Urfa street flavours such as lolaz dürüm.',
+                    '<strong>Tirit:</strong> a winter staple in Urfa: bread soaked in meat broth with meat. Start the day with a bowl of tirit soup or try gül tiriti.',
+                ]],
+                ['p', 'You can also ask our reception for our latest recommendations.'],
                 ['h2', 'Tips'],
                 ['ul', [
                     'Isot is spicy; if you are not used to heat, ask for it mild (“az acılı”).',
@@ -378,7 +386,18 @@ function diib_en_import() {
     $created = [];
     foreach (diib_en_catalog() as $item) {
         $source = diib_en_source_id($item);
-        if (!$source || pll_get_post($source, 'en')) {
+        if (!$source) {
+            continue;
+        }
+        if ($en_id = pll_get_post($source, 'en')) {
+            $rev = (int) ($item['rev'] ?? 1);
+            if ($rev > 1 && $rev > (int) get_post_meta($en_id, '_diib_guide_rev', true)) {
+                wp_update_post(wp_slash(['ID' => $en_id, 'post_content' => diib_en_resolve_links($item['content']), 'post_excerpt' => $item['excerpt'] ?? '']));
+                if (!empty($item['seo_desc'])) {
+                    update_post_meta($en_id, 'rank_math_description', $item['seo_desc']);
+                }
+                update_post_meta($en_id, '_diib_guide_rev', $rev);
+            }
             continue;
         }
         $src = get_post($source);
@@ -414,6 +433,7 @@ function diib_en_import() {
         if (!empty($item['seo_desc'])) {
             update_post_meta($id, 'rank_math_description', $item['seo_desc']);
         }
+        update_post_meta($id, '_diib_guide_rev', (int) ($item['rev'] ?? 1));
         $created[] = $id;
     }
 

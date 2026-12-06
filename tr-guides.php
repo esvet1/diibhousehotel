@@ -65,10 +65,10 @@ function diib_tr_guides() {
                 ['p', 'Gece genelde geç bitiyor. Tarihi merkezde, Balıklıgöl’e yürüme mesafesinde kalmak dönüşü kolaylaştırır. Diib House, 175 yıllık bir taş konak; odalarımızda klima ve özel banyo var, TV yok, yani gecenin ardından sessiz bir uyku sizi bekliyor. <a href="{{tr:rooms}}">Odalarımıza göz atın</a> ya da tarihlerinizi '.$wa.' yazın.'],
                 ['p', 'Gündüz için önerilerimiz: <a href="{{trpost:sanliurfa-2-gunluk-gezi-rotasi}}">Şanlıurfa’da 2 günlük gezi rotası</a> ve <a href="{{trpost:sanliurfada-ne-yenir}}">Şanlıurfa’da ne yenir?</a>'],
             ])],
-        ['slug' => 'urfada-kahvalti-nerede-yapilir', 'title' => 'Urfa’da Kahvaltı: Ne Yenir, Nerede Yenir?',
+        ['slug' => 'urfada-kahvalti-nerede-yapilir', 'rev' => 2, 'title' => 'Urfa’da Kahvaltı: Ne Yenir, Nerede Yenir?',
             'excerpt' => 'Ciğer kebabından isotlu yumurtaya, Urfa kahvaltısı ve Balıklıgöl çevresinde kahvaltı için önerilerimiz.',
             'seo_title' => 'Urfa’da Kahvaltı: Ne Yenir, Nerede Yenir? | Diib House',
-            'seo_desc' => 'Urfa kahvaltısında ne yenir? Sabah ciğer kebabı, isotlu yumurta, mırra ve Balıklıgöl çevresinde kahvaltı için pratik öneriler.',
+            'seo_desc' => 'Urfa’da kahvaltı nerede yapılır? Zahter, Köprübaşı, Gümrük Hanı ve Cevahir Han önerileri; sabah ciğeri, tirit ve sokak lezzetleri.',
             'content' => diib_en_blocks([
                 ['p', 'Diib House’ta kahvaltı servisi yok, bunu bilerek yapıyoruz. Urfa’nın kahvaltısı sokakta, çarşıda ve ciğercide; bu şehirde sabahı otelde geçirmek, en güzel deneyimlerden birini kaçırmak olur. Üstelik eski şehirdeki kahvaltı mekânları hem uygun fiyatlı hem de otelimize yürüme mesafesinde.'],
                 ['h2', 'Urfa kahvaltısında ne yenir?'],
@@ -78,13 +78,21 @@ function diib_tr_guides() {
                     '<strong>Klasik kahvaltı tabağı:</strong> Peynir, zeytin, domates, salatalık, bal ve tereyağı, yanında taze ekmek ya da lavaş.',
                     '<strong>Çay ve mırra:</strong> Kahvaltıdan sonra bir tarihi han avlusunda çay ya da küçük fincanlarda acı ve koyu mırra içmeden güne başlamayın.',
                 ]],
-                ['h2', 'Nerede kahvaltı yapılır?'],
-                ['p', 'Otelimizden yürüyerek gidebileceğiniz bölgeler:'],
+                ['h2', 'Nerede kahvaltı yapılır? Önerilerimiz'],
+                ['p', '<strong>Yerel esnaf kahvaltısı:</strong> Salaş ama bir o kadar temiz, Urfalıların sabah kahvaltısını yaptığı yerler. Menü yok denecek kadar sade; kaç kişi olduğunuzu söylemeniz yeterli, gerisi masaya gelir.'],
                 ['ul', [
-                    '<strong>Balıklıgöl çevresi:</strong> Kahvaltı salonları ve ciğerciler burada yoğun. Kahvaltının ardından gölü sabahın sakinliğinde gezebilirsiniz.',
-                    '<strong>Tarihi çarşılar ve Gümrük Hanı:</strong> Çarşı esnafının kahvaltı ettiği küçük mekânlar ve han avlusunda çay ile mırra keyfi.',
+                    '<a href="https://www.google.com/maps/search/?api=1&query=Zahter%20Kahvalt%C4%B1%20Salonu%20%C5%9Eanl%C4%B1urfa&query_place_id=ChIJv6GSmbtxNBURLi7a9Z0dAXc">Zahter Kahvaltı Salonu</a> (Kamberiye, Atatürk Bulvarı)',
+                    '<a href="https://www.google.com/maps/search/?api=1&query=K%C3%B6pr%C3%BCba%C5%9F%C4%B1%20Kahvalt%C4%B1%20Salonu%20%C5%9Eanl%C4%B1urfa&query_place_id=ChIJn4dpnLtxNBURIYC1OVAxRSA">Köprübaşı Kahvaltı Salonu</a> (Kamberiye, Melik Cabbar Caddesi)',
                 ]],
-                ['p', 'Güncel favorilerimizi resepsiyonumuzdan sorabilirsiniz; giriş yaparken size yakındaki adresleri öneririz.'],
+                ['p', '<strong>Tarihi mekânda kahvaltı:</strong> <a href="https://www.google.com/maps/search/?api=1&query=G%C3%BCmr%C3%BCk%20Han%C4%B1%20%C5%9Eanl%C4%B1urfa&query_place_id=ChIJe7sqUZdxNBURKDfNkt0rQJA">Gümrük Hanı</a>. Osmanlı döneminden kalma hanın avlusunda kahvaltı, ardından çay, mırra ya da menengiç kahvesi. Kahvaltıdan sonra çarşıları gezmeye buradan başlayabilirsiniz.'],
+                ['p', '<strong>Biraz daha lüks bir kahvaltı:</strong> <a href="https://www.google.com/maps/search/?api=1&query=Cevahir%20Han%20%C5%9Eanl%C4%B1urfa&query_place_id=ChIJUdY6IaNxNBURWqVqrMHVDMo">Cevahir Han</a>. Arkeoloji Müzesi’ne yakın, tarihi bir handa daha geniş ve özenli bir sofra.'],
+                ['h2', 'Kahvaltı yerine başka lezzetler'],
+                ['ul', [
+                    '<strong>Ciğer:</strong> Sabahı klasik kahvaltı yerine Balıklıgöl’deki Haşimiye Meydanı’nda ciğerle açabilirsiniz.',
+                    '<strong>Sokak lezzetleri:</strong> Lolaz dürümü gibi Urfa’nın sokak lezzetlerini deneyin.',
+                    '<strong>Tirit:</strong> Urfa’nın bir başka vazgeçilmezi, özellikle kış aylarının olmazsa olmazı. Et suyuna banılmış ekmek ve etle yapılan tirit çorbasıyla güne başlayabilir, gül tiritini deneyebilirsiniz.',
+                ]],
+                ['p', 'Güncel önerilerimizi resepsiyonumuzdan da sorabilirsiniz.'],
                 ['h2', 'Birkaç ipucu'],
                 ['ul', [
                     'İsot acıdır; acıya alışkın değilseniz “az acılı” isteyin.',
@@ -116,7 +124,14 @@ function diib_tr_import($default) {
     $cat = (int) get_option('default_category');
     $created = [];
     foreach (diib_tr_guides() as $item) {
-        if (get_page_by_path($item['slug'], OBJECT, 'post')) {
+        $existing = get_page_by_path($item['slug'], OBJECT, 'post');
+        if ($existing) {
+            $rev = (int) ($item['rev'] ?? 1);
+            if ($rev > (int) get_post_meta($existing->ID, '_diib_guide_rev', true) && $rev > 1) {
+                wp_update_post(wp_slash(['ID' => $existing->ID, 'post_content' => diib_tr_resolve_links($item['content']), 'post_excerpt' => $item['excerpt']]));
+                update_post_meta($existing->ID, 'rank_math_description', $item['seo_desc']);
+                update_post_meta($existing->ID, '_diib_guide_rev', $rev);
+            }
             continue;
         }
         $id = wp_insert_post(wp_slash([
@@ -134,6 +149,7 @@ function diib_tr_import($default) {
         pll_set_post_language($id, $default);
         update_post_meta($id, 'rank_math_title', $item['seo_title']);
         update_post_meta($id, 'rank_math_description', $item['seo_desc']);
+        update_post_meta($id, '_diib_guide_rev', (int) ($item['rev'] ?? 1));
         $created[] = $id;
     }
     foreach ($created as $id) {
