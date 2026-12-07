@@ -22,6 +22,17 @@ $diib_guide = diib_guide_url();
             <?php if (diib_instagram()) : ?><a href="<?php echo esc_url(diib_instagram()); ?>">Instagram</a><?php endif; ?>
             <?php if ($diib_guide) : ?><a href="<?php echo esc_url($diib_guide); ?>"><?php esc_html_e('Şanlıurfa rehberi', 'diib-house'); ?></a><?php endif; ?>
         </div>
+        <?php
+        $diib_stay = [
+            'balikligol-yakini-otel' => __('Balıklıgöl yakını otel', 'diib-house'),
+            'sanliurfa-hamamli-otel' => __('Hamamlı oda', 'diib-house'),
+            'sanliurfa-aile-oteli' => __('Aile odaları', 'diib-house'),
+            'sikca-sorulan-sorular' => __('Sıkça sorulan sorular', 'diib-house'),
+        ];
+        ?>
+        <nav class="footer-links" aria-label="<?php esc_attr_e('Konaklama', 'diib-house'); ?>">
+            <?php foreach ($diib_stay as $diib_slug => $diib_label) : $diib_url = diib_page_url($diib_slug); if ($diib_url) : ?><a href="<?php echo esc_url($diib_url); ?>"><?php echo esc_html($diib_label); ?></a><?php endif; endforeach; ?>
+        </nav>
     </div>
 </footer>
 <nav class="mobile-nav" aria-label="<?php esc_attr_e('Hızlı menü', 'diib-house'); ?>">

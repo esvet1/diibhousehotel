@@ -54,6 +54,13 @@
                     </aside>
                 <?php endif; ?>
             </div>
+            <?php
+            $diib_src = get_post_field('post_name', diib_source_room_id(get_the_ID()));
+            $diib_more = 'hamamli-tas-oda' === $diib_src ? ['sanliurfa-hamamli-otel', __('Hamamlı oda hakkında daha fazlası', 'diib-house')]
+                : (in_array($diib_src, ['uc-kisilik-oda', 'aile-odasi', 'genis-aile-odasi'], true) ? ['sanliurfa-aile-oteli', __('Ailelerle konaklama hakkında', 'diib-house')] : null);
+            if ($diib_more && ($diib_more_url = diib_page_url($diib_more[0]))) : ?>
+                <p><a class="text-link" href="<?php echo esc_url($diib_more_url); ?>"><?php echo esc_html($diib_more[1]); ?></a></p>
+            <?php endif; ?>
             <p class="room-note"><?php esc_html_e('Talebiniz WhatsApp üzerinden resepsiyona iletilir. Müsaitlik ve kesin fiyat resepsiyon tarafından teyit edilir.', 'diib-house'); ?></p>
             <?php if (function_exists('diib_reviews_section')) { diib_reviews_section(); } ?>
             <section class="other-rooms" aria-labelledby="other-rooms">

@@ -553,15 +553,7 @@ function diib_reviews_section($class = '') {
 
 /** SSS sayfasının adresi (geçerli dilde) ya da boş. */
 function diib_faq_url() {
-    $page = get_page_by_path('sikca-sorulan-sorular');
-    if (!$page || 'publish' !== $page->post_status) {
-        return '';
-    }
-    $id = $page->ID;
-    if (function_exists('pll_get_post') && function_exists('pll_current_language') && pll_current_language()) {
-        $id = pll_get_post($id, pll_current_language()) ?: $id;
-    }
-    return get_permalink($id);
+    return diib_page_url('sikca-sorulan-sorular');
 }
 
 /** WordPress emoji betiği ve stilleri: tarayıcılar emojiyi kendisi çiziyor, ek istek gereksiz. */
