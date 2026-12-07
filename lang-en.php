@@ -74,6 +74,9 @@ function diib_en_strings() {
         'Talebiniz WhatsApp üzerinden resepsiyona iletilir. Müsaitlik ve kesin fiyat resepsiyon tarafından teyit edilir.' => 'Your request goes to reception on WhatsApp. Reception confirms availability and the final price.',
         'Misafirlerimiz ne diyor?' => 'What our guests say',
         'SSS' => 'FAQ',
+        'Diib House ekibi' => 'Diib House team',
+        'Güncellendi:' => 'Updated:',
+        'Bu rehberi, Balıklıgöl yakınındaki Diib House otelini işleten ekibimiz hazırladı. Otel önerilerimiz bağımsız bir değerlendirme değildir; fiyat, saat ve ulaşım bilgilerini gitmeden önce resmi kaynaklardan teyit etmenizi öneririz.' => 'This guide was written by the team that runs Diib House, a hotel near Balıklıgöl. Our hotel recommendations are not an independent review; please check prices, opening hours and transport details with official sources before you go.',
         'Diğer odalar' => 'Other rooms',
 
         // Rezervasyon formu
@@ -187,6 +190,10 @@ function diib_source_room_id($id) {
 add_filter('rank_math/frontend/canonical', function ($canonical) {
     if (is_front_page() && function_exists('pll_home_url')) {
         return pll_home_url();
+    }
+    // Yazılar sayfası (Rehber / Guide): Polylang + Rank Math birleşimi dil ön ekini bozuyor.
+    if (is_home() && !is_paged() && get_queried_object_id()) {
+        return get_permalink(get_queried_object_id());
     }
     return $canonical;
 }, 99);

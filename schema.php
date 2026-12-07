@@ -56,8 +56,11 @@ function diib_hotel_facts() {
         'image' => diib_asset('hero-konak.jpg'),
         'priceRange' => diib_price_range(),
         'amenityFeature' => [
-            ['@type' => 'LocationFeatureSpecification', 'name' => 'Kahvaltı', 'value' => false],
-            ['@type' => 'LocationFeatureSpecification', 'name' => 'Havalimanı servisi', 'value' => false],
+            // Rank Math boolean false'u boş metne çeviriyor; schema.org metin karşılığı kullanılır.
+            ['@type' => 'LocationFeatureSpecification', 'name' => 'Breakfast', 'value' => 'False'],
+            ['@type' => 'LocationFeatureSpecification', 'name' => 'Airport shuttle', 'value' => 'False'],
+            ['@type' => 'LocationFeatureSpecification', 'name' => 'Air conditioning', 'value' => 'True'],
+            ['@type' => 'LocationFeatureSpecification', 'name' => 'Private bathroom in every room', 'value' => 'True'],
         ],
     ];
     foreach (['checkinTime' => diib_checkin(), 'checkoutTime' => diib_checkout()] as $key => $time) {
@@ -85,11 +88,43 @@ add_filter('rank_math/json_ld', function ($data) {
             $entity = array_merge($entity, diib_hotel_facts());
             unset($entity['openingHours']);
         }
-        if (is_front_page() && (array_intersect($types, ['Article', 'BlogPosting']) || (in_array('Person', $types, true) && false !== strpos((string) ($entity['@id'] ?? ''), '/author/')))) {
+        $is_author = in_array('Person', $types, true) && false !== strpos((string) ($entity['@id'] ?? ''), '/author/');
+        if (is_front_page() && (array_intersect($types, ['Article', 'BlogPosting']) || $is_author)) {
             unset($data[$key]);
+            continue;
+        }
+        // Yazılarda yazar "admin" yerine otelin kendisi; yazar sayfası zaten noindex.
+        if ($is_author) {
+            unset($data[$key]);
+            continue;
+        }
+        if (array_intersect($types, ['Article', 'BlogPosting'])) {
+            $entity['author'] = ['@id' => diib_hotel_id()];
+            $entity['publisher'] = ['@id' => diib_hotel_id()];
         }
     }
     unset($entity);
+    // Şeması olmayan sayfalara (ör. Balıklıgöl yakını otel, SSS) en azından WebPage + otel bağlantısı.
+    if (is_singular('page') && !is_front_page()) {
+        $has_page = false;
+        foreach ($data as $entity) {
+            if (is_array($entity) && array_intersect((array) ($entity['@type'] ?? []), ['WebPage', 'AboutPage', 'ContactPage', 'FAQPage', 'CollectionPage'])) {
+                $has_page = true;
+            }
+        }
+        if (!$has_page) {
+            $data['diibWebPage'] = [
+                '@type' => 'WebPage',
+                '@id' => get_permalink() . '#webpage',
+                'url' => get_permalink(),
+                'name' => wp_strip_all_tags(get_the_title()),
+                'inLanguage' => str_replace('_', '-', determine_locale()),
+                'dateModified' => get_the_modified_date('c'),
+                'about' => ['@id' => diib_hotel_id()],
+                'isPartOf' => ['@id' => home_url('/#website')],
+            ];
+        }
+    }
     return $data;
 }, 99);
 

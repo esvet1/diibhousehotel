@@ -541,6 +541,9 @@ function diib_reviews_section($class = '') {
         return;
     }
     $html = do_shortcode('[trustindex no-registration=google]');
+    // Trustindex stil dosyası sayfa çizimini engellemesin.
+    $html = preg_replace('/(<link[^>]+trustindex[^>]+rel="stylesheet"[^>]*?)media="all"/i', '$1media="print" onload="this.media=\'all\'"', $html);
+    $html = preg_replace('/(<link[^>]+rel="stylesheet"[^>]+trustindex[^>]*?)media="all"/i', '$1media="print" onload="this.media=\'all\'"', $html);
     if ('' === trim($html)) {
         return;
     }
@@ -560,3 +563,14 @@ function diib_faq_url() {
     }
     return get_permalink($id);
 }
+
+/** WordPress emoji betiği ve stilleri: tarayıcılar emojiyi kendisi çiziyor, ek istek gereksiz. */
+add_action('init', function () {
+    remove_action('wp_head', 'print_emoji_detection_script', 7);
+    remove_action('wp_print_styles', 'print_emoji_styles');
+    remove_action('wp_enqueue_scripts', 'wp_enqueue_emoji_styles');
+    remove_action('admin_print_scripts', 'print_emoji_detection_script');
+    remove_filter('the_content_feed', 'wp_staticize_emoji');
+    remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
+    add_filter('emoji_svg_url', '__return_false');
+});

@@ -8,7 +8,7 @@ defined('ABSPATH') || exit;
  */
 
 /** Katalog değişince artırılır; aktarım yeniden çalışır ve yalnızca eksik çevirileri ekler. */
-const DIIB_EN_CATALOG_VERSION = 5;
+const DIIB_EN_CATALOG_VERSION = 6;
 
 function diib_en_blocks(array $parts) {
     $out = [];
@@ -506,6 +506,65 @@ function diib_en_catalog() {
                     'For current opening hours of museums and sites, see muze.gov.tr.',
                 ]],
                 ['p', 'Day one is done entirely on foot, so staying in the old town saves a lot of time. Diib House is within walking distance of Balıklıgöl; <a href="{{rooms}}">see our rooms</a>. More detail: <a href="{{post:sanliurfa-archaeology-and-mosaic-museum}}">museum guide</a>, <a href="{{post:halfeti-travel-guide}}">Halfeti guide</a>, <a href="{{post:urfa-sira-night-guide}}">sıra night guide</a>.'],
+            ])],
+        ['type' => 'page', 'source' => 'sanliurfa-hamamli-otel', 'slug' => 'sanliurfa-hotel-with-hammam-room', 'title' => 'A Hotel Room with Its Own Hammam in Şanlıurfa',
+            'excerpt' => 'Diib House’s Stone Room with Hammam: a double room with a stone-walled sleeping area and a traditional hammam section, a short walk from Balıklıgöl.',
+            'seo_title' => 'Şanlıurfa Hotel with Private Hammam Room | Diib House Hotel',
+            'seo_desc' => 'Looking for a hotel room with a hammam in Şanlıurfa? A double room with a traditional hammam section in a 175-year-old stone mansion near Balıklıgöl.',
+            'content' => diib_en_blocks([
+                ['p', 'Few hotels in Şanlıurfa have a hammam inside the room. Diib House’s <strong>Stone Room with Hammam</strong> is a double room with a stone-walled sleeping area and a traditional hammam section next to it. There is only one room of this type in the mansion.'],
+                ['html', '<figure class="wp-block-image"><img src="' . esc_url(home_url('/wp-content/uploads/2026/11/hamamli-1.jpg')) . '" alt="The sleeping area of the stone room with hammam" loading="lazy"></figure>'],
+                ['h2', 'About the room'],
+                ['ul', [
+                    'Double room for up to 2 guests.',
+                    'Traditional hammam section and a private bathroom.',
+                    'Cut-stone walls and the vaulted ceiling of the 175-year-old mansion.',
+                    'Air conditioning, no TV, for a quiet stay.',
+                ]],
+                ['html', '<figure class="wp-block-image"><img src="' . esc_url(home_url('/wp-content/uploads/2026/11/hamamli-2-682x1024.jpg')) . '" alt="The stone-walled hammam section" loading="lazy"></figure>'],
+                ['h2', 'Current starting price'],
+                ['html', '[diib_rooms_prices rooms="hamamli-tas-oda"]'],
+                ['p', 'The price is updated daily from our online booking system and is a starting price per night.'],
+                ['h2', 'Location'],
+                ['p', 'The mansion is in the protected old town, a few minutes’ walk from Balıklıgöl. The historic bazaars and a 300-year-old mosque are within walking distance too.'],
+                ['h2', 'Good to know'],
+                ['ul', [
+                    'Check-in 14:00, check-out 11:00.',
+                    'We do not serve breakfast; see <a href="{{post:breakfast-in-urfa}}">our breakfast tips</a>.',
+                    'Ask reception about using the hammam section when you book.',
+                ]],
+                ['p', 'With only one such room, ask about your dates early: message us on <a href="https://wa.me/905052296263">WhatsApp</a> or call +90 505 229 62 63. <a href="{{rooms}}stone-room-with-hammam">All photos of the room</a>.'],
+            ])],
+        ['type' => 'page', 'source' => 'sanliurfa-aile-oteli', 'slug' => 'family-hotel-sanliurfa', 'title' => 'Family Hotel in Şanlıurfa: Rooms for 3, 4 and 6',
+            'excerpt' => 'A quiet, family-run hotel within walking distance of Balıklıgöl: rooms for 3, 4 and 6, current prices and practical tips for families.',
+            'seo_title' => 'Family Hotel in Şanlıurfa | Rooms for 4 and 6 – Diib House Hotel',
+            'seo_desc' => 'A family hotel in Şanlıurfa: rooms for 3, 4 and 6 in a stone mansion near Balıklıgöl. Air conditioning, private bathroom, a quiet setting and daily prices.',
+            'content' => diib_en_blocks([
+                ['p', 'Diib House is family-run, and what our guests mention most is how quiet the mansion is. Large families and groups travelling together can stay in one room instead of splitting up.'],
+                ['html', '<figure class="wp-block-image"><img src="' . esc_url(home_url('/wp-content/uploads/2026/11/genis-aile-4-768x1024.jpg')) . '" alt="Several beds in the large family room" loading="lazy"></figure>'],
+                ['h2', 'Our family rooms'],
+                ['ul', [
+                    '<strong>Triple room</strong> (4 rooms): for families with one child and groups of three.',
+                    '<strong>Family room for 4</strong> (1 room): for families of four.',
+                    '<strong>Large family room for 6</strong> (1 room): for families and groups of up to six.',
+                ]],
+                ['html', '[diib_rooms_prices rooms="uc-kisilik-oda,aile-odasi,genis-aile-odasi"]'],
+                ['p', 'Prices are updated daily from our online booking system and are starting prices per night. Bed layouts vary by room; ask about cots or bed arrangements when you book.'],
+                ['html', '<figure class="wp-block-image"><img src="' . esc_url(home_url('/wp-content/uploads/2026/11/aile-1-683x1024.jpg')) . '" alt="Beds and a wall rug in the family room for four" loading="lazy"></figure>'],
+                ['h2', 'Why families like it'],
+                ['ul', [
+                    '<strong>Quiet:</strong> thick stone walls keep out street noise, and there is no TV in the rooms.',
+                    '<strong>Walkable:</strong> feeding the fish at Balıklıgöl, the bazaar and dinner are all a few minutes’ walk away.',
+                    '<strong>In every room:</strong> air conditioning and a private bathroom; rooms are 25–35 m².',
+                ]],
+                ['h2', 'Good to know'],
+                ['ul', [
+                    'Check-in 14:00, check-out 11:00.',
+                    'We do not serve breakfast; nearby breakfast places are easy with children too. <a href="{{post:breakfast-in-urfa}}">Our tips</a>.',
+                    'There is street parking, and on busy days you can use the car park nearby.',
+                    'There is one room each for 4 and 6, so ask about your dates early.',
+                ]],
+                ['p', 'Send your dates and number of guests on <a href="https://wa.me/905052296263">WhatsApp</a> or call +90 505 229 62 63. Plan your days with our <a href="{{post:sanliurfa-3-day-itinerary}}">three-day itinerary</a>.'],
             ])],
     ];
 }

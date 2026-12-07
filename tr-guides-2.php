@@ -58,6 +58,65 @@ function diib_tr_guides_2() {
                 ['h2', 'Göbeklitepe’ye nasıl giderim?'],
                 ['p', 'Otelimizden araçla yaklaşık 25–30 dakika. Taksi, kiralık araç, tur ve belediye otobüsü seçenekleri için <a href="{{trpost:gobeklitepeye-nasil-gidilir}}">Göbeklitepe ulaşım yazımıza</a> bakın.'],
             ])],
+        ['type' => 'page', 'slug' => 'sanliurfa-hamamli-otel', 'title' => 'Şanlıurfa’da Hamamlı Oda: Tarihi Taş Konakta Hamamlı Taş Oda',
+            'excerpt' => 'Diib House’un hamamlı taş odası: taş duvarlı yatak alanı ve geleneksel hamam bölümü bulunan çift kişilik oda, Balıklıgöl’e yürüme mesafesinde.',
+            'seo_title' => 'Şanlıurfa Hamamlı Otel Odası | Tarihi Taş Konak – Diib House',
+            'seo_desc' => 'Şanlıurfa’da hamamlı oda arıyorsanız: 175 yıllık taş konakta geleneksel hamam bölümü olan çift kişilik oda. Balıklıgöl’e yürüme mesafesi, güncel fiyat.',
+            'content' => diib_en_blocks([
+                ['p', 'Şanlıurfa’da odasında hamam bulunan otel az. Diib House’un <strong>Hamamlı Taş Oda</strong>’sı, taş duvarlı yatak alanının yanında geleneksel bir hamam bölümü olan çift kişilik bir oda. Konakta bu tipte yalnızca bir oda var.'],
+                ['html', '<figure class="wp-block-image"><img src="' . esc_url(home_url('/wp-content/uploads/2026/11/hamamli-1.jpg')) . '" alt="Hamamlı taş odanın yatak alanı" loading="lazy"></figure>'],
+                ['h2', 'Odanın özellikleri'],
+                ['ul', [
+                    'Çift kişilik; en fazla 2 kişi.',
+                    'Geleneksel hamam bölümü ve odaya ait özel banyo.',
+                    '175 yıllık konağın kesme taş duvarları ve tonoz tavanı.',
+                    'Klima var, TV yok; sessiz bir konaklama için.',
+                ]],
+                ['html', '<figure class="wp-block-image"><img src="' . esc_url(home_url('/wp-content/uploads/2026/11/hamamli-2-682x1024.jpg')) . '" alt="Taş duvarlı hamam bölümü" loading="lazy"></figure>'],
+                ['h2', 'Güncel başlangıç fiyatı'],
+                ['html', '[diib_rooms_prices rooms="hamamli-tas-oda"]'],
+                ['p', 'Fiyat her gün online rezervasyon sistemimizden güncellenir ve gecelik başlangıç fiyatıdır.'],
+                ['h2', 'Konum'],
+                ['p', 'Konak sit alanı içinde, Balıklıgöl’e birkaç dakikalık yürüme mesafesinde. Tarihi çarşılar ve 300 yıllık cami de yürüyerek ulaşılacak yakınlıkta.'],
+                ['h2', 'Bilmeniz gerekenler'],
+                ['ul', [
+                    'Giriş 14:00, çıkış 11:00.',
+                    'Kahvaltı servisimiz yok; <a href="{{trpost:urfada-kahvalti-nerede-yapilir}}">kahvaltı önerilerimiz</a>.',
+                    'Hamam bölümünün kullanımıyla ilgili sorularınızı rezervasyon sırasında resepsiyona sorabilirsiniz.',
+                ]],
+                ['p', 'Tek oda olduğu için tarihlerinizi erken sormanızı öneririz: '.$wa.'’tan yazın ya da +90 505 229 62 63’ü arayın. <a href="{{tr:rooms}}hamamli-tas-oda">Odanın tüm fotoğrafları</a>.'],
+            ])],
+        ['type' => 'page', 'slug' => 'sanliurfa-aile-oteli', 'title' => 'Şanlıurfa’da Aile Oteli: 3, 4 ve 6 Kişilik Aile Odaları',
+            'excerpt' => 'Balıklıgöl’e yürüme mesafesinde, sessiz bir aile işletmesi: 3, 4 ve 6 kişilik odalar, güncel fiyatlar ve aileler için pratik bilgiler.',
+            'seo_title' => 'Şanlıurfa Aile Oteli | 4 ve 6 Kişilik Aile Odası – Diib House',
+            'seo_desc' => 'Şanlıurfa’da aile oteli: Balıklıgöl’e yürüme mesafesinde taş konakta 3, 4 ve 6 kişilik aile odaları. Klima, özel banyo, sessiz ortam ve güncel fiyatlar.',
+            'content' => diib_en_blocks([
+                ['p', 'Diib House bir aile işletmesi ve misafirlerimizin en çok söylediği şey konağın sessizliği. Kalabalık aileler ya da birlikte seyahat eden gruplar, ayrı odalara bölünmeden aynı odada kalabiliyor.'],
+                ['html', '<figure class="wp-block-image"><img src="' . esc_url(home_url('/wp-content/uploads/2026/11/genis-aile-4-768x1024.jpg')) . '" alt="Geniş aile odasında birden fazla yatak" loading="lazy"></figure>'],
+                ['h2', 'Aile odalarımız'],
+                ['ul', [
+                    '<strong>3 kişilik oda</strong> (konakta 4 oda): tek çocuklu aileler ve üç kişilik gruplar için.',
+                    '<strong>4 kişilik aile odası</strong> (1 oda): dört kişilik aileler için.',
+                    '<strong>6 kişilik aile odası</strong> (1 oda): altı kişiye kadar geniş aileler ve gruplar için.',
+                ]],
+                ['html', '[diib_rooms_prices rooms="uc-kisilik-oda,aile-odasi,genis-aile-odasi"]'],
+                ['p', 'Fiyatlar her gün online rezervasyon sistemimizden güncellenir ve gecelik başlangıç fiyatıdır. Yatak düzeni odadan odaya değişir; çocuk yatağı ya da yatak düzeniyle ilgili isteklerinizi rezervasyon sırasında sorun.'],
+                ['html', '<figure class="wp-block-image"><img src="' . esc_url(home_url('/wp-content/uploads/2026/11/aile-1-683x1024.jpg')) . '" alt="Dört kişilik aile odasında yataklar ve duvar halısı" loading="lazy"></figure>'],
+                ['h2', 'Aileler için neden uygun?'],
+                ['ul', [
+                    '<strong>Sessiz:</strong> Kalın taş duvarlar dış sesi keser; odalarda TV yok.',
+                    '<strong>Yürüme mesafesi:</strong> Balıklıgöl’de balıkları beslemek, çarşıda dolaşmak ve akşam yemeği birkaç dakikalık yürüyüş.',
+                    '<strong>Her odada:</strong> Klima ve odaya ait özel banyo; odalar 25–35 m².',
+                ]],
+                ['h2', 'Bilmeniz gerekenler'],
+                ['ul', [
+                    'Giriş 14:00, çıkış 11:00.',
+                    'Kahvaltı servisimiz yok; çevredeki kahvaltı salonları aileler için de pratik. <a href="{{trpost:urfada-kahvalti-nerede-yapilir}}">Önerilerimiz</a>.',
+                    'Cadde üstünde park yeri var, yoğun günlerde yakındaki otoparkı kullanabilirsiniz.',
+                    '4 ve 6 kişilik odalardan birer tane olduğu için tarihlerinizi erken sorun.',
+                ]],
+                ['p', 'Tarihlerinizi ve kişi sayınızı '.$wa.'’tan yazın ya da +90 505 229 62 63’ü arayın. Gezi planı için <a href="{{trpost:sanliurfa-3-gunluk-gezi-rotasi}}">3 günlük rotamız</a>.'],
+            ])],
         ['slug' => 'halfeti-gezi-rehberi', 'title' => 'Halfeti Gezi Rehberi: Batık Şehir, Rumkale ve Tekne Turu',
             'excerpt' => 'Şanlıurfa’dan Halfeti’ye ulaşım, tekne turu, Rumkale, Savaşan Köyü ve karagül hakkında pratik bilgiler.',
             'seo_title' => 'Halfeti Gezi Rehberi: Batık Şehir ve Tekne Turu | Diib House',
@@ -196,13 +255,17 @@ function diib_tr_guides_2() {
 }
 
 /** Oda listesi ve güncel başlangıç fiyatları: [diib_rooms_prices] */
-add_shortcode('diib_rooms_prices', function () {
+add_shortcode('diib_rooms_prices', function ($atts = []) {
+    $only = array_filter(array_map('trim', explode(',', (string) (shortcode_atts(['rooms' => ''], $atts)['rooms']))));
     $args = ['post_type' => 'diib_room', 'numberposts' => -1, 'orderby' => ['menu_order' => 'ASC', 'ID' => 'ASC']];
     if (function_exists('pll_current_language') && pll_current_language()) {
         $args['lang'] = pll_current_language();
     }
     $out = '';
     foreach (get_posts($args) as $room) {
+        if ($only && !in_array(get_post_field('post_name', diib_source_room_id($room->ID)), $only, true)) {
+            continue;
+        }
         $out .= sprintf('<li><a href="%s"><strong>%s</strong></a> <span class="room-facts">%s</span> %s</li>',
             esc_url(get_permalink($room)), esc_html(get_the_title($room)), esc_html(diib_room_facts($room->ID)), diib_room_price_html($room->ID));
     }
