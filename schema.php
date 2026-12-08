@@ -52,7 +52,7 @@ function diib_hotel_facts() {
     $facts = [
         'numberOfRooms' => diib_room_count() ?: null,
         'hasMap' => diib_maps_url() ?: null,
-        'sameAs' => array_values(array_filter([diib_maps_url(), diib_instagram()])),
+        'sameAs' => array_values(array_filter(array_merge([diib_maps_url(), diib_instagram()], array_values(diib_listings())))),
         'image' => diib_asset('hero-konak.jpg'),
         'priceRange' => diib_price_range(),
         'amenityFeature' => [

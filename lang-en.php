@@ -20,6 +20,7 @@ function diib_en_strings() {
         'İletişim' => 'Contact',
         'Şanlıurfa rehberi' => 'Şanlıurfa guide',
         'Konaklama' => 'Stay',
+        'Misafir yorumlarımızı şu platformlarda da okuyabilirsiniz:' => 'You can also read our guest reviews on',
         'Balıklıgöl yakını otel' => 'Hotel near Balıklıgöl',
         'Hamamlı oda' => 'Room with a hammam',
         'Aile odaları' => 'Family rooms',

@@ -272,5 +272,6 @@ main { overflow-x: clip; }
 .room-prices .price{margin-left:auto}
 .reviews-section{margin-block:clamp(2.5rem,6vw,4.5rem)}
 .reviews-section h2{margin-bottom:1rem}
+.reviews-section .listings{margin-top:1rem;font-size:.9rem;color:var(--muted,#666)}
 .post-meta{margin:.25rem 0 1.25rem;font-size:.9rem;opacity:.75}
 .post-disclosure{margin-top:2rem;padding-top:1rem;border-top:1px solid rgba(0,0,0,.12);font-size:.85rem;opacity:.75}

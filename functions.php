@@ -547,8 +547,22 @@ function diib_reviews_section($class = '') {
     if ('' === trim($html)) {
         return;
     }
-    printf('<section class="reviews-section %s" aria-labelledby="reviews-heading"><h2 id="reviews-heading">%s</h2>%s</section>',
-        esc_attr($class), esc_html__('Misafirlerimiz ne diyor?', 'diib-house'), $html);
+    $links = [];
+    foreach (diib_listings() as $name => $url) {
+        $links[] = sprintf('<a href="%s" target="_blank" rel="noopener">%s</a>', esc_url($url), esc_html($name));
+    }
+    printf('<section class="reviews-section %s" aria-labelledby="reviews-heading"><h2 id="reviews-heading">%s</h2>%s<p class="listings">%s %s</p></section>',
+        esc_attr($class), esc_html__('Misafirlerimiz ne diyor?', 'diib-house'), $html,
+        esc_html__('Misafir yorumlarımızı şu platformlarda da okuyabilirsiniz:', 'diib-house'), implode(', ', $links));
+}
+
+/** Otelin diğer platformlardaki ilanları (şemada sameAs, sayfada yorum bölümünün altında). */
+function diib_listings() {
+    return [
+        'Booking.com' => 'https://www.booking.com/hotel/tr/diib-house.html',
+        'Hotels.com' => 'https://tr.hotels.com/ho3529616512/',
+        'ETS Tur' => 'https://www.etstur.com/Diib-House-Hotel',
+    ];
 }
 
 /** SSS sayfasının adresi (geçerli dilde) ya da boş. */
