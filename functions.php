@@ -565,6 +565,35 @@ function diib_listings() {
     ];
 }
 
+/**
+ * Google Ads dönüşümleri: telefon ve WhatsApp tıklamaları (Site Kit'in yüklediği gtag üzerinden).
+ * Etiketler Google Ads → Hedefler → Dönüşümler → "Telefon Aramasi" / "Whatsapp" kurulumundan.
+ */
+add_action('wp_footer', function () {
+    if (is_admin()) {
+        return;
+    }
+    ?>
+<script>
+(function () {
+    var ads = 'AW-999212629', labels = { phone: 'xoL6CPizk6gbENWMu9wD', whatsapp: 'JKILCPuzk6gbENWMu9wD' };
+    if (typeof window.gtag === 'function') window.gtag('config', ads);
+    window.diibConvert = function (kind) {
+        if (typeof window.gtag !== 'function' || !labels[kind]) return;
+        window.gtag('event', 'conversion', { send_to: ads + '/' + labels[kind], value: 1.0, currency: 'TRY', transport_type: 'beacon' });
+    };
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('tel:') === 0) window.diibConvert('phone');
+        else if (/wa\.me|whatsapp\.com/i.test(href)) window.diibConvert('whatsapp');
+    }, true);
+})();
+</script>
+    <?php
+}, 50);
+
 /** SSS sayfasının adresi (geçerli dilde) ya da boş. */
 function diib_faq_url() {
     return diib_page_url('sikca-sorulan-sorular');

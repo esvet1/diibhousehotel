@@ -169,6 +169,7 @@
             ];
             const url = `https://wa.me/${dialog.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
             dialog.close();
+            if (window.diibConvert) window.diibConvert('whatsapp');
             // 'noopener' özelliği window.open'ın her zaman null dönmesine yol açar; bu yüzden ayrıca ayarlanır.
             const opened = window.open(url, '_blank');
             if (opened) opened.opener = null;
