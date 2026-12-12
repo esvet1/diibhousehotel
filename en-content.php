@@ -8,7 +8,7 @@ defined('ABSPATH') || exit;
  */
 
 /** Katalog değişince artırılır; aktarım yeniden çalışır ve yalnızca eksik çevirileri ekler. */
-const DIIB_EN_CATALOG_VERSION = 6;
+const DIIB_EN_CATALOG_VERSION = 7;
 
 function diib_en_blocks(array $parts) {
     $out = [];
@@ -39,6 +39,10 @@ function diib_en_room_common($guests) {
 }
 
 function diib_en_catalog() {
+    return array_merge(diib_en_catalog_base(), diib_en_legal());
+}
+
+function diib_en_catalog_base() {
     $guide = '<a href="{{guide}}">Şanlıurfa guide</a>';
     $gob = '<a href="{{post:how-to-get-to-gobeklitepe}}">how to get to Göbeklitepe</a>';
     return [

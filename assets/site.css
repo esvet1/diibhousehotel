@@ -205,6 +205,8 @@ main { overflow-x: clip; }
 .footer-brand span { display: block; margin-top: .35rem; font: 400 .95rem/1.4 var(--text); letter-spacing: 0; text-transform: none; color: #d9cfbf; }
 .footer address { font-style: normal; color: #d9cfbf; }
 .footer-links { display: grid; gap: .35rem; }
+.footer-legal { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; padding-block: 0 1.5rem; font-size: .85rem; }
+.footer-legal a { color: inherit; opacity: .85; }
 .mobile-nav { position: fixed; z-index: 20; inset: auto 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--stone); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .mobile-nav a { display: grid; justify-items: center; align-content: center; gap: .1rem; min-height: var(--nav-h); font: 600 .85rem var(--display); letter-spacing: .03em; text-decoration: none; }
 .mobile-nav [aria-current] { color: var(--sign); box-shadow: inset 0 3px var(--sign); }

@@ -123,7 +123,7 @@ function diib_tr_resolve_links($content) {
 function diib_tr_import($default) {
     $cat = (int) get_option('default_category');
     $created = [];
-    foreach (array_merge(diib_tr_guides(), diib_tr_guides_2()) as $item) {
+    foreach (array_merge(diib_tr_guides(), diib_tr_guides_2(), diib_tr_legal()) as $item) {
         $type = $item['type'] ?? 'post';
         $existing = get_page_by_path($item['slug'], OBJECT, $type);
         if ($existing) {

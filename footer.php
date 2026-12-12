@@ -34,6 +34,16 @@ $diib_guide = diib_guide_url();
             <?php foreach ($diib_stay as $diib_slug => $diib_label) : $diib_url = diib_page_url($diib_slug); if ($diib_url) : ?><a href="<?php echo esc_url($diib_url); ?>"><?php echo esc_html($diib_label); ?></a><?php endif; endforeach; ?>
         </nav>
     </div>
+    <?php
+    $diib_legal = [
+        'mesafeli-satis-sozlesmesi' => __('Mesafeli satış sözleşmesi', 'diib-house'),
+        'iptal-ve-iade-kosullari' => __('İptal ve iade koşulları', 'diib-house'),
+        'kvkk-aydinlatma-metni' => __('KVKK aydınlatma metni', 'diib-house'),
+    ];
+    ?>
+    <nav class="shell footer-legal" aria-label="<?php esc_attr_e('Yasal bilgiler', 'diib-house'); ?>">
+        <?php foreach ($diib_legal as $diib_slug => $diib_label) : $diib_url = diib_page_url($diib_slug); if ($diib_url) : ?><a href="<?php echo esc_url($diib_url); ?>"><?php echo esc_html($diib_label); ?></a><?php endif; endforeach; ?>
+    </nav>
 </footer>
 <nav class="mobile-nav" aria-label="<?php esc_attr_e('Hızlı menü', 'diib-house'); ?>">
     <a href="<?php echo esc_url(home_url('/')); ?>" <?php if (is_front_page()) echo 'aria-current="page"'; ?>><?php echo $diib_icon('home'); esc_html_e('Ana sayfa', 'diib-house'); ?></a>
